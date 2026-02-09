@@ -1,4 +1,5 @@
 import type { CvModel } from "@/lib/model/CvModel";
+import type { DisplaySettings } from "@/lib/model/DisplaySettings";
 
 const STORAGE_KEY = "simplecv-print-data";
 const SESSION_KEY = "simplecv-session";
@@ -7,6 +8,7 @@ interface SessionData {
   cv: CvModel;
   mode: "upload" | "edit";
   templateId: string;
+  displaySettings?: DisplaySettings;
 }
 
 export function saveSession(data: SessionData): void {
@@ -70,12 +72,22 @@ export async function downloadPdf(name: string): Promise<void> {
   const A4_W = 210;
   const A4_H = 297;
 
-  // Capture at 2x for sharp text
+  // Temporarily remove CSS scale transform so html2canvas captures at full size
+  const savedTransform = el.style.transform;
+  const savedWidth = el.style.width;
+  el.style.transform = "none";
+  el.style.width = "794px";
+
+  // Capture at 3x for sharp text in PDF
   const canvas = await html2canvas(el, {
-    scale: 2,
+    scale: 3,
     useCORS: true,
     backgroundColor: "#ffffff",
   });
+
+  // Restore transform
+  el.style.transform = savedTransform;
+  el.style.width = savedWidth;
 
   const imgData = canvas.toDataURL("image/png");
   const imgW = canvas.width;

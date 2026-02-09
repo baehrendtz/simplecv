@@ -27,7 +27,10 @@
       "phone": "Phone",
       "location": "Location",
       "linkedIn": "LinkedIn URL",
-      "website": "Website"
+      "website": "Website",
+      "photo": "Profile Photo",
+      "photoUpload": "Upload Photo",
+      "photoRemove": "Remove"
     },
     "summary": {
       "label": "Professional Summary",
@@ -70,11 +73,23 @@
       "experience": "Experience",
       "education": "Education",
       "skills": "Skills",
-      "languages": "Languages"
+      "languages": "Languages",
+      "contentLimitsTitle": "Content Limits",
+      "contentLimitsDescription": "Control how much content is shown to fit one page",
+      "maxExperience": "Max experience entries",
+      "maxEducation": "Max education entries",
+      "maxSkills": "Max skills",
+      "maxBulletsPerJob": "Max bullets per job",
+      "summaryMaxChars": "Summary max characters",
+      "fitsOnePage": "Content fits on one page",
+      "overflows": "Content overflows (~{pages} pages)",
+      "autoFit": "Auto-fit to one page",
+      "fitting": "Fitting..."
     }
   },
   "preview": {
-    "title": "CV Preview"
+    "title": "CV Preview",
+    "trimWarning": "Content trimmed to fit: {details}. Adjust in the Visibility tab."
   },
   "template": {
     "title": "Template",

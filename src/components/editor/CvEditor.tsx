@@ -5,6 +5,8 @@ import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { type CvModel, cvModelSchema } from "@/lib/model/CvModel";
+import type { DisplaySettings } from "@/lib/model/DisplaySettings";
+import type { LayoutMetrics } from "@/lib/fitting/types";
 import { BasicsForm } from "./BasicsForm";
 import { SummaryForm } from "./SummaryForm";
 import { ExperienceForm } from "./ExperienceForm";
@@ -16,6 +18,11 @@ import { SectionVisibilityToggles } from "./SectionVisibilityToggles";
 interface CvEditorProps {
   defaultValues: CvModel;
   onUpdate: (cv: CvModel) => void;
+  displaySettings?: DisplaySettings;
+  onDisplaySettingsChange?: (s: DisplaySettings) => void;
+  metrics?: LayoutMetrics | null;
+  isFitting?: boolean;
+  onAutoFit?: () => void;
   labels: {
     tabs: {
       basics: string;
@@ -34,6 +41,9 @@ interface CvEditorProps {
       location: string;
       linkedIn: string;
       website: string;
+      photo: string;
+      photoUpload: string;
+      photoRemove: string;
     };
     summary: { label: string; placeholder: string };
     experience: {
@@ -66,11 +76,22 @@ interface CvEditorProps {
       education: string;
       skills: string;
       languages: string;
+      contentLimitsTitle: string;
+      contentLimitsDescription: string;
+      maxExperience: string;
+      maxEducation: string;
+      maxSkills: string;
+      maxBulletsPerJob: string;
+      summaryMaxChars: string;
+      fitsOnePage: string;
+      overflows: string;
+      autoFit: string;
+      fitting: string;
     };
   };
 }
 
-export function CvEditor({ defaultValues, onUpdate, labels }: CvEditorProps) {
+export function CvEditor({ defaultValues, onUpdate, displaySettings, onDisplaySettingsChange, metrics, isFitting, onAutoFit, labels }: CvEditorProps) {
   const methods = useForm<CvModel>({
     defaultValues,
     resolver: zodResolver(cvModelSchema),
@@ -135,7 +156,14 @@ export function CvEditor({ defaultValues, onUpdate, labels }: CvEditorProps) {
             <LanguagesForm labels={labels.languages} />
           </TabsContent>
           <TabsContent value="visibility">
-            <SectionVisibilityToggles labels={labels.visibility} />
+            <SectionVisibilityToggles
+              labels={labels.visibility}
+              displaySettings={displaySettings}
+              onDisplaySettingsChange={onDisplaySettingsChange}
+              metrics={metrics}
+              isFitting={isFitting}
+              onAutoFit={onAutoFit}
+            />
           </TabsContent>
         </Tabs>
       </form>

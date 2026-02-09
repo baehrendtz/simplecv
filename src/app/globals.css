@@ -145,14 +145,46 @@
   #cv-preview {
     box-shadow: none !important;
     border-radius: 0 !important;
+    transform: none !important;
+    width: 210mm !important;
   }
 
   .cv-template {
-    padding: 15mm 15mm !important;
+    padding: 10mm 12mm !important;
     max-width: none !important;
+  }
+
+  .cv-template-professional {
+    padding: 0 !important;
   }
 
   .break-inside-avoid {
     break-inside: avoid;
+  }
+
+  .break-before-page {
+    break-before: page;
+  }
+
+  .break-after-page {
+    break-after: page;
+  }
+
+  .break-after-avoid {
+    break-after: avoid;
+  }
+
+  .cv-template-professional [style*="gradient"] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Keep section headings with first child */
+  .cv-template h2 {
+    break-after: avoid;
+  }
+
+  .cv-template section {
+    break-inside: auto;
   }
 }

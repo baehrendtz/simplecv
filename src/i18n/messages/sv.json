@@ -27,7 +27,10 @@
       "phone": "Telefon",
       "location": "Plats",
       "linkedIn": "LinkedIn URL",
-      "website": "Webbplats"
+      "website": "Webbplats",
+      "photo": "Profilfoto",
+      "photoUpload": "Ladda upp foto",
+      "photoRemove": "Ta bort"
     },
     "summary": {
       "label": "Professionell sammanfattning",
@@ -70,11 +73,23 @@
       "experience": "Erfarenhet",
       "education": "Utbildning",
       "skills": "Kompetenser",
-      "languages": "Språk"
+      "languages": "Språk",
+      "contentLimitsTitle": "Innehållsbegränsningar",
+      "contentLimitsDescription": "Styr hur mycket innehåll som visas för att passa en sida",
+      "maxExperience": "Max antal erfarenheter",
+      "maxEducation": "Max antal utbildningar",
+      "maxSkills": "Max antal kompetenser",
+      "maxBulletsPerJob": "Max punkter per jobb",
+      "summaryMaxChars": "Max tecken i sammanfattning",
+      "fitsOnePage": "Innehållet passar på en sida",
+      "overflows": "Innehållet svämmar över (~{pages} sidor)",
+      "autoFit": "Autopassa till en sida",
+      "fitting": "Passar in..."
     }
   },
   "preview": {
-    "title": "CV-förhandsgranskning"
+    "title": "CV-förhandsgranskning",
+    "trimWarning": "Innehåll trimmat för att passa: {details}. Justera under fliken Synlighet."
   },
   "template": {
     "title": "Mall",

@@ -1,14 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { type CvModel, createEmptyCvModel } from "@/lib/model/CvModel";
-import { loadCvForPrint } from "@/lib/export/printHelpers";
+import { type DisplaySettings, defaultDisplaySettings } from "@/lib/model/DisplaySettings";
+import { buildRenderModel } from "@/lib/fitting";
+import { getTemplateMeta } from "@/templates/templateRegistry";
+import { loadCvForPrint, loadSession } from "@/lib/export/printHelpers";
 import { CvPreview } from "@/components/CvPreview";
 
 export default function PrintPage() {
   const [cv, setCv] = useState<CvModel | null>(null);
+  const [templateId, setTemplateId] = useState("basic");
+  const [displaySettings, setDisplaySettings] = useState<DisplaySettings>(defaultDisplaySettings);
 
   useEffect(() => {
+    const session = loadSession();
+    if (session?.templateId) {
+      setTemplateId(session.templateId);
+    }
+    if (session?.displaySettings) {
+      setDisplaySettings(session.displaySettings);
+    }
+
     const data = loadCvForPrint();
     if (data) {
       setCv(data);
@@ -21,7 +34,13 @@ export default function PrintPage() {
     }
   }, []);
 
-  if (!cv) {
+  const templateMeta = useMemo(() => getTemplateMeta(templateId), [templateId]);
+  const renderModel = useMemo(
+    () => cv ? buildRenderModel(cv, templateMeta, displaySettings) : null,
+    [cv, templateMeta, displaySettings],
+  );
+
+  if (!cv || !renderModel) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <p>Loading...</p>
@@ -29,5 +48,5 @@ export default function PrintPage() {
     );
   }
 
-  return <CvPreview cv={cv} templateId="basic" />;
+  return <CvPreview renderModel={renderModel} templateId={templateId} />;
 }
