@@ -1,0 +1,93 @@
+{
+  "app": {
+    "title": "SimplCV",
+    "subtitle": "Skapa ditt CV på några minuter"
+  },
+  "upload": {
+    "title": "Ladda upp din LinkedIn-PDF",
+    "description": "Exportera din LinkedIn-profil som PDF och ladda upp den här för att komma igång",
+    "dropzone": "Dra och släpp din PDF här, eller klicka för att bläddra",
+    "processing": "Bearbetar PDF...",
+    "startFromScratch": "Eller börja från grunden"
+  },
+  "editor": {
+    "tabs": {
+      "basics": "Grunduppgifter",
+      "summary": "Sammanfattning",
+      "experience": "Erfarenhet",
+      "education": "Utbildning",
+      "skills": "Kompetenser",
+      "languages": "Språk",
+      "visibility": "Synlighet"
+    },
+    "basics": {
+      "name": "Fullständigt namn",
+      "headline": "Rubrik",
+      "email": "E-post",
+      "phone": "Telefon",
+      "location": "Plats",
+      "linkedIn": "LinkedIn URL",
+      "website": "Webbplats"
+    },
+    "summary": {
+      "label": "Professionell sammanfattning",
+      "placeholder": "Skriv en kort sammanfattning av din professionella bakgrund..."
+    },
+    "experience": {
+      "title": "Jobbtitel",
+      "company": "Företag",
+      "location": "Plats",
+      "startDate": "Startdatum",
+      "endDate": "Slutdatum",
+      "bullets": "Beskrivning (en punkt per rad)",
+      "add": "Lägg till erfarenhet",
+      "remove": "Ta bort"
+    },
+    "education": {
+      "institution": "Lärosäte",
+      "degree": "Examen",
+      "field": "Studieområde",
+      "startDate": "Startdatum",
+      "endDate": "Slutdatum",
+      "description": "Beskrivning",
+      "add": "Lägg till utbildning",
+      "remove": "Ta bort"
+    },
+    "skills": {
+      "label": "Kompetenser",
+      "placeholder": "Skriv en kompetens och tryck Enter",
+      "add": "Lägg till"
+    },
+    "languages": {
+      "label": "Språk",
+      "placeholder": "Skriv ett språk och tryck Enter",
+      "add": "Lägg till"
+    },
+    "visibility": {
+      "title": "Sektionssynlighet",
+      "description": "Slå av/på sektioner i CV-förhandsgranskningen",
+      "summary": "Sammanfattning",
+      "experience": "Erfarenhet",
+      "education": "Utbildning",
+      "skills": "Kompetenser",
+      "languages": "Språk"
+    }
+  },
+  "preview": {
+    "title": "CV-förhandsgranskning"
+  },
+  "template": {
+    "title": "Mall",
+    "basic": "Basic"
+  },
+  "actions": {
+    "downloadPdf": "Ladda ner PDF",
+    "generating": "Genererar...",
+    "quickPrint": "Snabbutskrift",
+    "backToUpload": "Tillbaka till uppladdning"
+  },
+  "language": {
+    "en": "English",
+    "sv": "Svenska"
+  }
+}

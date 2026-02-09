@@ -1,0 +1,93 @@
+{
+  "app": {
+    "title": "SimplCV",
+    "subtitle": "Create your CV in minutes"
+  },
+  "upload": {
+    "title": "Upload your LinkedIn PDF",
+    "description": "Export your LinkedIn profile as PDF and upload it here to get started",
+    "dropzone": "Drag and drop your PDF here, or click to browse",
+    "processing": "Processing PDF...",
+    "startFromScratch": "Or start from scratch"
+  },
+  "editor": {
+    "tabs": {
+      "basics": "Basics",
+      "summary": "Summary",
+      "experience": "Experience",
+      "education": "Education",
+      "skills": "Skills",
+      "languages": "Languages",
+      "visibility": "Visibility"
+    },
+    "basics": {
+      "name": "Full Name",
+      "headline": "Headline",
+      "email": "Email",
+      "phone": "Phone",
+      "location": "Location",
+      "linkedIn": "LinkedIn URL",
+      "website": "Website"
+    },
+    "summary": {
+      "label": "Professional Summary",
+      "placeholder": "Write a brief summary of your professional background..."
+    },
+    "experience": {
+      "title": "Job Title",
+      "company": "Company",
+      "location": "Location",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "bullets": "Description (one point per line)",
+      "add": "Add Experience",
+      "remove": "Remove"
+    },
+    "education": {
+      "institution": "Institution",
+      "degree": "Degree",
+      "field": "Field of Study",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "description": "Description",
+      "add": "Add Education",
+      "remove": "Remove"
+    },
+    "skills": {
+      "label": "Skills",
+      "placeholder": "Type a skill and press Enter",
+      "add": "Add"
+    },
+    "languages": {
+      "label": "Languages",
+      "placeholder": "Type a language and press Enter",
+      "add": "Add"
+    },
+    "visibility": {
+      "title": "Section Visibility",
+      "description": "Toggle sections on/off in the CV preview",
+      "summary": "Summary",
+      "experience": "Experience",
+      "education": "Education",
+      "skills": "Skills",
+      "languages": "Languages"
+    }
+  },
+  "preview": {
+    "title": "CV Preview"
+  },
+  "template": {
+    "title": "Template",
+    "basic": "Basic"
+  },
+  "actions": {
+    "downloadPdf": "Download PDF",
+    "generating": "Generating...",
+    "quickPrint": "Quick Print",
+    "backToUpload": "Back to Upload"
+  },
+  "language": {
+    "en": "English",
+    "sv": "Svenska"
+  }
+}

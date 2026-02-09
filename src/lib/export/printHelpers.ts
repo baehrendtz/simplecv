@@ -1,0 +1,106 @@
+import type { CvModel } from "@/lib/model/CvModel";
+
+const STORAGE_KEY = "simplecv-print-data";
+const SESSION_KEY = "simplecv-session";
+
+interface SessionData {
+  cv: CvModel;
+  mode: "upload" | "edit";
+  templateId: string;
+}
+
+export function saveSession(data: SessionData): void {
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(data));
+  } catch {
+    // sessionStorage full or unavailable — ignore
+  }
+}
+
+export function loadSession(): SessionData | null {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as SessionData;
+  } catch {
+    return null;
+  }
+}
+
+export function clearSession(): void {
+  try {
+    sessionStorage.removeItem(SESSION_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+export function saveCvForPrint(cv: CvModel): void {
+  sessionStorage.setItem(STORAGE_KEY, JSON.stringify(cv));
+}
+
+export function loadCvForPrint(): CvModel | null {
+  const raw = sessionStorage.getItem(STORAGE_KEY);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as CvModel;
+  } catch {
+    return null;
+  }
+}
+
+export function triggerPrint(locale: string): void {
+  window.open(`/${locale}/print`, "_blank");
+}
+
+/**
+ * Capture the #cv-preview element and download it as an A4 PDF.
+ * Uses html2canvas-pro + jspdf, both lazy-loaded.
+ */
+export async function downloadPdf(name: string): Promise<void> {
+  const el = document.getElementById("cv-preview");
+  if (!el) return;
+
+  const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+    import("html2canvas-pro"),
+    import("jspdf"),
+  ]);
+
+  // A4 dimensions in mm
+  const A4_W = 210;
+  const A4_H = 297;
+
+  // Capture at 2x for sharp text
+  const canvas = await html2canvas(el, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: "#ffffff",
+  });
+
+  const imgData = canvas.toDataURL("image/png");
+  const imgW = canvas.width;
+  const imgH = canvas.height;
+
+  // Fit width to A4, then compute resulting height
+  const pdfW = A4_W;
+  const pdfH = (imgH * pdfW) / imgW;
+
+  const pdf = new jsPDF({
+    orientation: "portrait",
+    unit: "mm",
+    format: "a4",
+  });
+
+  // If content is taller than one A4 page, split across pages
+  let yOffset = 0;
+  while (yOffset < pdfH) {
+    if (yOffset > 0) pdf.addPage();
+    pdf.addImage(imgData, "PNG", 0, -yOffset, pdfW, pdfH);
+    yOffset += A4_H;
+  }
+
+  const filename = name
+    ? `${name.replace(/\s+/g, "_")}_CV.pdf`
+    : "cv.pdf";
+  pdf.save(filename);
+}
