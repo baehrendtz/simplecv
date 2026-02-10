@@ -50,3 +50,11 @@ public/Profile*.pdf
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# firebase
+.firebase/
+firebase-debug.log
+
+# firebase default hosting files (not part of the app)
+public/404.html
+public/index.html
