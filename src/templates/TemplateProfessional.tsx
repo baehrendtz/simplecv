@@ -13,8 +13,8 @@ export default function TemplateProfessional({ cv }: TemplateProps) {
 
   return (
     <div className="cv-template cv-template-professional font-sans text-[8pt] leading-[1.25] text-gray-900 max-w-[210mm] mx-auto bg-white min-h-[297mm] flex flex-col">
-      {/* Dark header */}
-      <header className="bg-gray-900 text-white px-6 py-3.5">
+      {/* Dark header with subtle gradient */}
+      <header className="text-white px-6 py-3.5" style={{ background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)" }}>
         <div className="flex items-start gap-4">
           {cv.photo && (
             <img
@@ -75,7 +75,7 @@ export default function TemplateProfessional({ cv }: TemplateProps) {
                 {cv.skills.map((skill, i) => (
                   <span
                     key={i}
-                    className="px-1.5 py-px border border-gray-400 text-gray-700 text-[6.5pt] rounded-full"
+                    className="px-1.5 py-px bg-gray-200 border border-gray-300 text-gray-700 text-[6.5pt] rounded-full font-medium"
                   >
                     {skill}
                   </span>
@@ -100,6 +100,23 @@ export default function TemplateProfessional({ cv }: TemplateProps) {
               </ul>
             </div>
           )}
+
+          {/* Certifications */}
+          {vis.certifications && cv.certifications?.length > 0 && (
+            <div>
+              <h2 className="text-[8pt] font-bold uppercase tracking-[0.15em] text-gray-700 border-b border-gray-300 pb-px mb-1">
+                Certifications
+              </h2>
+              <ul className="space-y-0.5 text-[7.5pt] text-gray-700">
+                {cv.certifications.map((cert, i) => (
+                  <li key={i} className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-gray-500 shrink-0" />
+                    {cert}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </aside>
 
         {/* Main content */}
@@ -110,13 +127,7 @@ export default function TemplateProfessional({ cv }: TemplateProps) {
               <h2 className="text-[8pt] font-bold uppercase tracking-[0.12em] text-gray-700 border-b border-gray-200 pb-px mb-1.5">
                 Professional Experience
               </h2>
-              {cv.experience.map((exp, i) => {
-                const allText = [
-                  exp.description,
-                  ...exp.bullets,
-                ].filter(Boolean);
-
-                return (
+              {cv.experience.map((exp, i) => (
                   <div key={i} className="mb-1.5 break-inside-avoid">
                     <div className="flex justify-between items-baseline">
                       <h3 className="font-bold text-[8.5pt] text-gray-900">{exp.company}</h3>
@@ -130,14 +141,20 @@ export default function TemplateProfessional({ cv }: TemplateProps) {
                     {exp.location && (
                       <p className="text-[7pt] italic text-gray-400">{exp.location}</p>
                     )}
-                    {allText.length > 0 && (
-                      <p className="text-[7.5pt] leading-[1.4] text-gray-700 mt-0.5">
-                        {allText.join(". ")}
+                    {exp.description && (
+                      <p className="text-[7.5pt] leading-[1.4] text-gray-700 mt-0.5 whitespace-pre-line">
+                        {exp.description}
                       </p>
                     )}
+                    {exp.bullets && exp.bullets.length > 0 && exp.bullets.some(b => b.trim()) && (
+                      <ul className="list-disc list-outside ml-3.5 mt-0.5 space-y-0">
+                        {exp.bullets.filter(b => b.trim()).map((bullet, j) => (
+                          <li key={j} className="text-[7.5pt] text-gray-700">{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                );
-              })}
+              ))}
             </section>
           )}
 

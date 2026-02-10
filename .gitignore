@@ -39,6 +39,11 @@ yarn-error.log*
 # playwright mcp artifacts
 .playwright-mcp/
 
+# screenshots / dev images in project root
+/*.png
+/*.jpg
+/*.jpeg
+
 # uploaded test PDFs
 public/Profile*.pdf
 

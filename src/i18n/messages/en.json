@@ -18,7 +18,8 @@
       "education": "Education",
       "skills": "Skills",
       "languages": "Languages",
-      "visibility": "Visibility"
+      "certifications": "Certifications",
+      "visibility": "Settings"
     },
     "basics": {
       "name": "Full Name",
@@ -42,9 +43,12 @@
       "location": "Location",
       "startDate": "Start Date",
       "endDate": "End Date",
-      "bullets": "Description (one point per line)",
+      "description": "Description",
+      "bullets": "Bullet points (one per line)",
       "add": "Add Experience",
-      "remove": "Remove"
+      "remove": "Remove",
+      "hide": "Hide",
+      "show": "Show"
     },
     "education": {
       "institution": "Institution",
@@ -54,7 +58,9 @@
       "endDate": "End Date",
       "description": "Description",
       "add": "Add Education",
-      "remove": "Remove"
+      "remove": "Remove",
+      "hide": "Hide",
+      "show": "Show"
     },
     "skills": {
       "label": "Skills",
@@ -66,14 +72,20 @@
       "placeholder": "Type a language and press Enter",
       "add": "Add"
     },
+    "certifications": {
+      "label": "Certifications",
+      "placeholder": "Type a certification and press Enter",
+      "add": "Add"
+    },
     "visibility": {
-      "title": "Section Visibility",
-      "description": "Toggle sections on/off in the CV preview",
+      "title": "Sections",
+      "description": "Choose which sections to show",
       "summary": "Summary",
       "experience": "Experience",
       "education": "Education",
       "skills": "Skills",
       "languages": "Languages",
+      "certifications": "Certifications",
       "contentLimitsTitle": "Content Limits",
       "contentLimitsDescription": "Control how much content is shown to fit one page",
       "maxExperience": "Max experience entries",
@@ -81,6 +93,11 @@
       "maxSkills": "Max skills",
       "maxBulletsPerJob": "Max bullets per job",
       "summaryMaxChars": "Summary max characters",
+      "maxCertifications": "Max certifications",
+      "simplifyLocationsTitle": "Location Formatting",
+      "simplifyLocationsDescription": "Clean up verbose LinkedIn location formats",
+      "simplifyLocations": "Simplify locations (e.g. Stockholm, Stockholm County, Sweden → Stockholm, Sweden)",
+      "template": "Template",
       "fitsOnePage": "Content fits on one page",
       "overflows": "Content overflows (~{pages} pages)",
       "autoFit": "Auto-fit to one page",
@@ -89,17 +106,34 @@
   },
   "preview": {
     "title": "CV Preview",
-    "trimWarning": "Content trimmed to fit: {details}. Adjust in the Visibility tab."
+    "trimWarning": "Content trimmed to fit: {details}. Adjust in Settings."
   },
   "template": {
     "title": "Template",
     "basic": "Basic"
   },
+  "onboarding": {
+    "title": "Create your CV",
+    "description": "Choose how you'd like to get started",
+    "uploadTitle": "Upload LinkedIn PDF",
+    "uploadDescription": "Import your profile to auto-fill your CV",
+    "scratchTitle": "Start from Scratch",
+    "scratchDescription": "Begin with a blank CV"
+  },
   "actions": {
     "downloadPdf": "Download PDF",
     "generating": "Generating...",
-    "quickPrint": "Quick Print",
-    "backToUpload": "Back to Upload"
+    "preview": "Preview",
+    "backToUpload": "Back to Upload",
+    "importPdf": "Import PDF",
+    "importWarning": "This will replace your current CV data",
+    "moreActions": "More actions",
+    "cancel": "Cancel"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "toggle": "Toggle theme"
   },
   "language": {
     "en": "English",

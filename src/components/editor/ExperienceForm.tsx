@@ -5,8 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { Trash2, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
+import { EntryCard } from "./EntryCard";
 import type { CvModel } from "@/lib/model/CvModel";
 
 interface ExperienceFormProps {
@@ -16,14 +16,17 @@ interface ExperienceFormProps {
     location: string;
     startDate: string;
     endDate: string;
+    description: string;
     bullets: string;
     add: string;
     remove: string;
+    hide: string;
+    show: string;
   };
 }
 
 export function ExperienceForm({ labels }: ExperienceFormProps) {
-  const { register, control } = useFormContext<CvModel>();
+  const { register, control, watch, setValue } = useFormContext<CvModel>();
   const { fields, append, remove } = useFieldArray({
     control,
     name: "experience",
@@ -31,66 +34,72 @@ export function ExperienceForm({ labels }: ExperienceFormProps) {
 
   return (
     <div className="space-y-4">
-      {fields.map((field, index) => (
-        <div key={field.id} className="space-y-3">
-          {index > 0 && <Separator />}
-          <div className="flex justify-between items-center">
-            <span className="text-sm font-medium">#{index + 1}</span>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => remove(index)}
-            >
-              <Trash2 className="h-4 w-4 mr-1" />
-              {labels.remove}
-            </Button>
-          </div>
+      {fields.map((field, index) => {
+        const title = watch(`experience.${index}.title`);
+        const company = watch(`experience.${index}.company`);
+        const isHidden = watch(`experience.${index}.hidden`) ?? false;
+        const summary = [title, company].filter(Boolean).join(" at ");
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <Label className="text-xs">{labels.title}</Label>
-              <Input {...register(`experience.${index}.title`)} />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-xs">{labels.company}</Label>
-              <Input {...register(`experience.${index}.company`)} />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-xs">{labels.location}</Label>
-              <Input {...register(`experience.${index}.location`)} />
-            </div>
-            <div className="space-y-1 col-span-2 grid grid-cols-2 gap-3">
+        return (
+          <EntryCard
+            key={field.id}
+            summary={summary}
+            hidden={isHidden}
+            onToggleHidden={() => setValue(`experience.${index}.hidden`, !isHidden)}
+            onRemove={() => remove(index)}
+            showSeparator={index > 0}
+            labels={{ hide: labels.hide, show: labels.show, remove: labels.remove }}
+          >
+            <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label className="text-xs">{labels.startDate}</Label>
-                <Input {...register(`experience.${index}.startDate`)} />
+                <Label className="text-xs">{labels.title}</Label>
+                <Input {...register(`experience.${index}.title`)} />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">{labels.endDate}</Label>
-                <Input {...register(`experience.${index}.endDate`)} />
+                <Label className="text-xs">{labels.company}</Label>
+                <Input {...register(`experience.${index}.company`)} />
+              </div>
+              <div className="space-y-1">
+                <Label className="text-xs">{labels.location}</Label>
+                <Input {...register(`experience.${index}.location`)} />
+              </div>
+              <div className="space-y-1 col-span-2 grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <Label className="text-xs">{labels.startDate}</Label>
+                  <Input {...register(`experience.${index}.startDate`)} />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-xs">{labels.endDate}</Label>
+                  <Input {...register(`experience.${index}.endDate`)} />
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="space-y-1">
-            <Label className="text-xs">{labels.bullets}</Label>
-            <Controller
-              control={control}
-              name={`experience.${index}.bullets`}
-              render={({ field: bulletField }) => (
-                <Textarea
-                  rows={4}
-                  value={(bulletField.value ?? []).join("\n")}
-                  onChange={(e) => {
-                    const lines = e.target.value.split("\n");
-                    bulletField.onChange(lines);
-                  }}
-                />
-              )}
-            />
-          </div>
-        </div>
-      ))}
+            <div className="space-y-1">
+              <Label className="text-xs">{labels.description}</Label>
+              <Textarea rows={2} {...register(`experience.${index}.description`)} />
+            </div>
+
+            <div className="space-y-1">
+              <Label className="text-xs">{labels.bullets}</Label>
+              <Controller
+                control={control}
+                name={`experience.${index}.bullets`}
+                render={({ field: bulletField }) => (
+                  <Textarea
+                    rows={4}
+                    value={(bulletField.value ?? []).join("\n")}
+                    onChange={(e) => {
+                      const lines = e.target.value.split("\n");
+                      bulletField.onChange(lines);
+                    }}
+                  />
+                )}
+              />
+            </div>
+          </EntryCard>
+        );
+      })}
 
       <Button
         type="button"
@@ -105,6 +114,7 @@ export function ExperienceForm({ labels }: ExperienceFormProps) {
             endDate: "",
             description: "",
             bullets: [],
+            hidden: false,
           })
         }
       >

@@ -187,6 +187,13 @@ function parseSidebar(cv: CvModel, lines: Line[]) {
         }
         break;
       }
+      case "certifications": {
+        const cert = line.text.trim();
+        if (cert) {
+          cv.certifications.push(cert);
+        }
+        break;
+      }
       default:
         // Before any section header, sidebar content might be contact info
         extractContactInfo(cv, line.text);
@@ -252,8 +259,7 @@ function parseMainContent(cv: CvModel, lines: Line[]) {
 
     if (
       section !== "unknown" &&
-      section !== "contact" &&
-      section !== "certifications"
+      section !== "contact"
     ) {
       if (sections.length > 0) {
         sections[sections.length - 1].endLine = i;
@@ -288,6 +294,9 @@ function parseMainContent(cv: CvModel, lines: Line[]) {
         cv.languages.push(
           ...sectionLines.map((l) => l.text.trim()).filter(Boolean)
         );
+        break;
+      case "certifications":
+        cv.certifications.push(...parseCertifications(sectionLines));
         break;
     }
   }
@@ -474,6 +483,29 @@ function parseSkillLines(lines: Line[]) {
     }
   }
   return skills;
+}
+
+function parseCertifications(lines: Line[]): string[] {
+  const baseFontSize = getBaseFontSize(lines);
+  const certs: string[] = [];
+
+  for (const line of lines) {
+    // Bold/large lines are certification names; skip issuer/date lines
+    if (line.bold || line.fontSize > baseFontSize + 0.5) {
+      const text = line.text.trim();
+      if (text) certs.push(text);
+    }
+  }
+
+  // Fallback: if no bold lines detected, treat each line as a cert name
+  if (certs.length === 0) {
+    for (const line of lines) {
+      const text = line.text.trim();
+      if (text) certs.push(text);
+    }
+  }
+
+  return certs;
 }
 
 function extractContactInfo(cv: CvModel, text: string) {

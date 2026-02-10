@@ -1,28 +1,28 @@
 "use client";
 
-import { useEffect, useCallback, useRef } from "react";
+import { useEffect, useCallback, useRef, useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { type CvModel, cvModelSchema } from "@/lib/model/CvModel";
 import type { DisplaySettings } from "@/lib/model/DisplaySettings";
-import type { LayoutMetrics } from "@/lib/fitting/types";
+import { WizardSidebar } from "./WizardSidebar";
 import { BasicsForm } from "./BasicsForm";
 import { SummaryForm } from "./SummaryForm";
 import { ExperienceForm } from "./ExperienceForm";
 import { EducationForm } from "./EducationForm";
 import { SkillsForm } from "./SkillsForm";
 import { LanguagesForm } from "./LanguagesForm";
+import { CertificationsForm } from "./CertificationsForm";
 import { SectionVisibilityToggles } from "./SectionVisibilityToggles";
+import { WIZARD_STEPS } from "@/lib/wizard/steps";
 
 interface CvEditorProps {
   defaultValues: CvModel;
   onUpdate: (cv: CvModel) => void;
   displaySettings?: DisplaySettings;
   onDisplaySettingsChange?: (s: DisplaySettings) => void;
-  metrics?: LayoutMetrics | null;
-  isFitting?: boolean;
-  onAutoFit?: () => void;
+  templateId: string;
+  onTemplateSelect: (id: string) => void;
   labels: {
     tabs: {
       basics: string;
@@ -31,6 +31,7 @@ interface CvEditorProps {
       education: string;
       skills: string;
       languages: string;
+      certifications: string;
       visibility: string;
     };
     basics: {
@@ -52,9 +53,12 @@ interface CvEditorProps {
       location: string;
       startDate: string;
       endDate: string;
+      description: string;
       bullets: string;
       add: string;
       remove: string;
+      hide: string;
+      show: string;
     };
     education: {
       institution: string;
@@ -65,9 +69,12 @@ interface CvEditorProps {
       description: string;
       add: string;
       remove: string;
+      hide: string;
+      show: string;
     };
     skills: { label: string; placeholder: string; add: string };
     languages: { label: string; placeholder: string; add: string };
+    certifications: { label: string; placeholder: string; add: string };
     visibility: {
       title: string;
       description: string;
@@ -76,6 +83,7 @@ interface CvEditorProps {
       education: string;
       skills: string;
       languages: string;
+      certifications: string;
       contentLimitsTitle: string;
       contentLimitsDescription: string;
       maxExperience: string;
@@ -83,15 +91,28 @@ interface CvEditorProps {
       maxSkills: string;
       maxBulletsPerJob: string;
       summaryMaxChars: string;
-      fitsOnePage: string;
-      overflows: string;
-      autoFit: string;
-      fitting: string;
+      maxCertifications: string;
+      simplifyLocationsTitle: string;
+      simplifyLocationsDescription: string;
+      simplifyLocations: string;
+      template: string;
     };
   };
 }
 
-export function CvEditor({ defaultValues, onUpdate, displaySettings, onDisplaySettingsChange, metrics, isFitting, onAutoFit, labels }: CvEditorProps) {
+export function CvEditor({
+  defaultValues,
+  onUpdate,
+  displaySettings,
+  onDisplaySettingsChange,
+  templateId,
+  onTemplateSelect,
+  labels,
+}: CvEditorProps) {
+  const [activeStep, setActiveStep] = useState("visibility");
+  const [collapsed, setCollapsed] = useState(false);
+  const formContentRef = useRef<HTMLDivElement>(null);
+
   const methods = useForm<CvModel>({
     defaultValues,
     resolver: zodResolver(cvModelSchema),
@@ -99,11 +120,15 @@ export function CvEditor({ defaultValues, onUpdate, displaySettings, onDisplaySe
   });
 
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(null);
+  const skipNextReset = useRef(false);
 
   const handleUpdate = useCallback(
     (data: CvModel) => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
-      debounceRef.current = setTimeout(() => onUpdate(data), 150);
+      debounceRef.current = setTimeout(() => {
+        skipNextReset.current = true;
+        onUpdate(data);
+      }, 150);
     },
     [onUpdate]
   );
@@ -115,57 +140,71 @@ export function CvEditor({ defaultValues, onUpdate, displaySettings, onDisplaySe
     return () => subscription.unsubscribe();
   }, [methods, handleUpdate]);
 
-  // Reset form when defaultValues change (e.g., after PDF upload)
+  // Reset form only for external changes (PDF upload, auto-fit, session restore)
   useEffect(() => {
+    if (skipNextReset.current) {
+      skipNextReset.current = false;
+      return;
+    }
     methods.reset(defaultValues);
   }, [defaultValues, methods]);
 
+  const handleStepSelect = useCallback((id: string) => {
+    setActiveStep(id);
+    // Scroll form content to top on step change
+    formContentRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   return (
     <FormProvider {...methods}>
-      <form className="space-y-4">
-        <Tabs defaultValue="basics">
-          <TabsList className="flex-wrap h-auto">
-            <TabsTrigger value="basics">{labels.tabs.basics}</TabsTrigger>
-            <TabsTrigger value="summary">{labels.tabs.summary}</TabsTrigger>
-            <TabsTrigger value="experience">{labels.tabs.experience}</TabsTrigger>
-            <TabsTrigger value="education">{labels.tabs.education}</TabsTrigger>
-            <TabsTrigger value="skills">{labels.tabs.skills}</TabsTrigger>
-            <TabsTrigger value="languages">{labels.tabs.languages}</TabsTrigger>
-            <TabsTrigger value="visibility">{labels.tabs.visibility}</TabsTrigger>
-          </TabsList>
+      <form>
+        <div className="flex flex-col md:flex-row">
+          <WizardSidebar
+            activeStep={activeStep}
+            onStepSelect={handleStepSelect}
+            tabLabels={labels.tabs}
+            collapsed={collapsed}
+            onToggleCollapse={() => setCollapsed((c) => !c)}
+          />
 
-          <TabsContent value="basics">
-            <BasicsForm labels={labels.basics} />
-          </TabsContent>
-          <TabsContent value="summary">
-            <SummaryForm
-              label={labels.summary.label}
-              placeholder={labels.summary.placeholder}
-            />
-          </TabsContent>
-          <TabsContent value="experience">
-            <ExperienceForm labels={labels.experience} />
-          </TabsContent>
-          <TabsContent value="education">
-            <EducationForm labels={labels.education} />
-          </TabsContent>
-          <TabsContent value="skills">
-            <SkillsForm labels={labels.skills} />
-          </TabsContent>
-          <TabsContent value="languages">
-            <LanguagesForm labels={labels.languages} />
-          </TabsContent>
-          <TabsContent value="visibility">
-            <SectionVisibilityToggles
-              labels={labels.visibility}
-              displaySettings={displaySettings}
-              onDisplaySettingsChange={onDisplaySettingsChange}
-              metrics={metrics}
-              isFitting={isFitting}
-              onAutoFit={onAutoFit}
-            />
-          </TabsContent>
-        </Tabs>
+          {/* Form content */}
+          <div ref={formContentRef} className="flex-1 md:pl-4 min-w-0 pt-2 md:pt-0">
+            {(() => {
+              const step = WIZARD_STEPS.find((s) => s.id === activeStep);
+              if (!step) return null;
+              const Icon = step.icon;
+              return (
+                <div className="flex items-center gap-2 mb-4">
+                  <Icon className="h-5 w-5 text-muted-foreground" />
+                  <h2 className="text-lg font-semibold">{labels.tabs[activeStep as keyof typeof labels.tabs]}</h2>
+                </div>
+              );
+            })()}
+            {activeStep === "visibility" && (
+              <SectionVisibilityToggles
+                labels={labels.visibility}
+                displaySettings={displaySettings}
+                onDisplaySettingsChange={onDisplaySettingsChange}
+                templateId={templateId}
+                onTemplateSelect={onTemplateSelect}
+              />
+            )}
+            {activeStep === "basics" && <BasicsForm labels={labels.basics} />}
+            {activeStep === "summary" && (
+              <SummaryForm
+                label={labels.summary.label}
+                placeholder={labels.summary.placeholder}
+              />
+            )}
+            {activeStep === "experience" && <ExperienceForm labels={labels.experience} />}
+            {activeStep === "education" && <EducationForm labels={labels.education} />}
+            {activeStep === "skills" && <SkillsForm labels={labels.skills} />}
+            {activeStep === "languages" && <LanguagesForm labels={labels.languages} />}
+            {activeStep === "certifications" && (
+              <CertificationsForm labels={labels.certifications} />
+            )}
+          </div>
+        </div>
       </form>
     </FormProvider>
   );

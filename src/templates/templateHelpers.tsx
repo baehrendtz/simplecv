@@ -93,13 +93,13 @@ export function CvFooter({
       {accentBar && <div className={cn("h-1.5", accentColor)} />}
       <div
         className={cn(
-          "flex justify-between pt-1 pb-1.5",
+          "flex justify-between pt-1.5 pb-2",
           accentBar
-            ? "text-[8pt] text-gray-600"
-            : "text-[7pt] text-gray-400 border-t border-gray-200",
+            ? "text-[8pt] text-gray-500"
+            : "text-[8pt] text-gray-500 border-t border-gray-200",
         )}
       >
-        <span className={accentBar ? "font-semibold" : undefined}>{name}</span>
+        <span className="font-medium">{name}</span>
         <span>{rightText}</span>
       </div>
     </footer>

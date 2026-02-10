@@ -25,6 +25,8 @@ const SECTION_MAP: Record<string, SectionType> = {
   contact: "contact",
   certifications: "certifications",
   certificates: "certifications",
+  "licenses & certifications": "certifications",
+  "licenses and certifications": "certifications",
   // Swedish
   sammanfattning: "summary",
   om: "summary",
@@ -42,9 +44,21 @@ const SECTION_MAP: Record<string, SectionType> = {
   kontakta: "contact",
   kontakt: "contact",
   certifieringar: "certifications",
+  "licenser och certifieringar": "certifications",
+  "licenser & certifieringar": "certifications",
 };
 
 export function detectSection(text: string): SectionType {
   const normalized = text.trim().toLowerCase();
-  return SECTION_MAP[normalized] ?? "unknown";
+
+  // 1. Exact match
+  const exact = SECTION_MAP[normalized];
+  if (exact) return exact;
+
+  // 2. Keyword fallback for compound/variant section headers
+  if (normalized.length < 40) {
+    if (/certif/.test(normalized)) return "certifications";
+  }
+
+  return "unknown";
 }

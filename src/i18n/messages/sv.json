@@ -18,7 +18,8 @@
       "education": "Utbildning",
       "skills": "Kompetenser",
       "languages": "Språk",
-      "visibility": "Synlighet"
+      "certifications": "Certifieringar",
+      "visibility": "Inställningar"
     },
     "basics": {
       "name": "Fullständigt namn",
@@ -42,9 +43,12 @@
       "location": "Plats",
       "startDate": "Startdatum",
       "endDate": "Slutdatum",
-      "bullets": "Beskrivning (en punkt per rad)",
+      "description": "Beskrivning",
+      "bullets": "Punkter (en per rad)",
       "add": "Lägg till erfarenhet",
-      "remove": "Ta bort"
+      "remove": "Ta bort",
+      "hide": "Dölj",
+      "show": "Visa"
     },
     "education": {
       "institution": "Lärosäte",
@@ -54,7 +58,9 @@
       "endDate": "Slutdatum",
       "description": "Beskrivning",
       "add": "Lägg till utbildning",
-      "remove": "Ta bort"
+      "remove": "Ta bort",
+      "hide": "Dölj",
+      "show": "Visa"
     },
     "skills": {
       "label": "Kompetenser",
@@ -66,14 +72,20 @@
       "placeholder": "Skriv ett språk och tryck Enter",
       "add": "Lägg till"
     },
+    "certifications": {
+      "label": "Certifieringar",
+      "placeholder": "Skriv en certifiering och tryck Enter",
+      "add": "Lägg till"
+    },
     "visibility": {
-      "title": "Sektionssynlighet",
-      "description": "Slå av/på sektioner i CV-förhandsgranskningen",
+      "title": "Sektioner",
+      "description": "Välj vilka sektioner som visas",
       "summary": "Sammanfattning",
       "experience": "Erfarenhet",
       "education": "Utbildning",
       "skills": "Kompetenser",
       "languages": "Språk",
+      "certifications": "Certifieringar",
       "contentLimitsTitle": "Innehållsbegränsningar",
       "contentLimitsDescription": "Styr hur mycket innehåll som visas för att passa en sida",
       "maxExperience": "Max antal erfarenheter",
@@ -81,6 +93,11 @@
       "maxSkills": "Max antal kompetenser",
       "maxBulletsPerJob": "Max punkter per jobb",
       "summaryMaxChars": "Max tecken i sammanfattning",
+      "maxCertifications": "Max antal certifieringar",
+      "simplifyLocationsTitle": "Platsformatering",
+      "simplifyLocationsDescription": "Rensa upp överdrivna LinkedIn-platsformat",
+      "simplifyLocations": "Förenkla platser (t.ex. Stockholm, Stockholms län, Sverige → Stockholm, Sverige)",
+      "template": "Mall",
       "fitsOnePage": "Innehållet passar på en sida",
       "overflows": "Innehållet svämmar över (~{pages} sidor)",
       "autoFit": "Autopassa till en sida",
@@ -89,17 +106,34 @@
   },
   "preview": {
     "title": "CV-förhandsgranskning",
-    "trimWarning": "Innehåll trimmat för att passa: {details}. Justera under fliken Synlighet."
+    "trimWarning": "Innehåll trimmat för att passa: {details}. Justera under Inställningar."
   },
   "template": {
     "title": "Mall",
     "basic": "Basic"
   },
+  "onboarding": {
+    "title": "Skapa ditt CV",
+    "description": "Välj hur du vill komma igång",
+    "uploadTitle": "Ladda upp LinkedIn-PDF",
+    "uploadDescription": "Importera din profil för att fylla i ditt CV automatiskt",
+    "scratchTitle": "Börja från grunden",
+    "scratchDescription": "Börja med ett tomt CV"
+  },
   "actions": {
     "downloadPdf": "Ladda ner PDF",
     "generating": "Genererar...",
-    "quickPrint": "Snabbutskrift",
-    "backToUpload": "Tillbaka till uppladdning"
+    "preview": "Förhandsgranska",
+    "backToUpload": "Tillbaka till uppladdning",
+    "importPdf": "Importera PDF",
+    "importWarning": "Detta ersätter ditt nuvarande CV",
+    "moreActions": "Fler åtgärder",
+    "cancel": "Avbryt"
+  },
+  "theme": {
+    "light": "Ljust",
+    "dark": "Mörkt",
+    "toggle": "Byt tema"
   },
   "language": {
     "en": "English",

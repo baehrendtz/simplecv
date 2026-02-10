@@ -1,27 +1,37 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { FileText, Layout } from "lucide-react";
 import { templates } from "@/templates/templateRegistry";
+
+const TEMPLATE_ICONS: Record<string, React.ReactNode> = {
+  basic: <FileText className="h-3.5 w-3.5" />,
+  professional: <Layout className="h-3.5 w-3.5" />,
+};
 
 interface TemplateSwitcherProps {
   activeId: string;
   onSelect: (id: string) => void;
-  label: string;
 }
 
-export function TemplateSwitcher({ activeId, onSelect, label }: TemplateSwitcherProps) {
+export function TemplateSwitcher({ activeId, onSelect }: TemplateSwitcherProps) {
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm font-medium text-muted-foreground">{label}:</span>
+    <div className="flex items-center rounded-full bg-muted p-0.5">
       {Object.entries(templates).map(([id, entry]) => (
-        <Button
+        <button
           key={id}
-          variant={id === activeId ? "default" : "outline"}
-          size="sm"
+          type="button"
           onClick={() => onSelect(id)}
+          className={cn(
+            "flex items-center gap-1.5 px-3 py-1 text-sm rounded-full transition-all",
+            id === activeId
+              ? "bg-background text-foreground shadow-sm font-medium"
+              : "text-muted-foreground hover:text-foreground",
+          )}
         >
+          {TEMPLATE_ICONS[id]}
           {entry.name}
-        </Button>
+        </button>
       ))}
     </div>
   );

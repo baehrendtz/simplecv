@@ -5,8 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { Trash2, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
+import { EntryCard } from "./EntryCard";
 import type { CvModel } from "@/lib/model/CvModel";
 
 interface EducationFormProps {
@@ -19,11 +19,13 @@ interface EducationFormProps {
     description: string;
     add: string;
     remove: string;
+    hide: string;
+    show: string;
   };
 }
 
 export function EducationForm({ labels }: EducationFormProps) {
-  const { register, control } = useFormContext<CvModel>();
+  const { register, control, watch, setValue } = useFormContext<CvModel>();
   const { fields, append, remove } = useFieldArray({
     control,
     name: "education",
@@ -31,51 +33,52 @@ export function EducationForm({ labels }: EducationFormProps) {
 
   return (
     <div className="space-y-4">
-      {fields.map((field, index) => (
-        <div key={field.id} className="space-y-3">
-          {index > 0 && <Separator />}
-          <div className="flex justify-between items-center">
-            <span className="text-sm font-medium">#{index + 1}</span>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => remove(index)}
-            >
-              <Trash2 className="h-4 w-4 mr-1" />
-              {labels.remove}
-            </Button>
-          </div>
+      {fields.map((field, index) => {
+        const institution = watch(`education.${index}.institution`);
+        const degree = watch(`education.${index}.degree`);
+        const isHidden = watch(`education.${index}.hidden`) ?? false;
+        const summary = [institution, degree].filter(Boolean).join(" - ");
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1 col-span-2">
-              <Label className="text-xs">{labels.institution}</Label>
-              <Input {...register(`education.${index}.institution`)} />
+        return (
+          <EntryCard
+            key={field.id}
+            summary={summary}
+            hidden={isHidden}
+            onToggleHidden={() => setValue(`education.${index}.hidden`, !isHidden)}
+            onRemove={() => remove(index)}
+            showSeparator={index > 0}
+            labels={{ hide: labels.hide, show: labels.show, remove: labels.remove }}
+          >
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1 col-span-2">
+                <Label className="text-xs">{labels.institution}</Label>
+                <Input {...register(`education.${index}.institution`)} />
+              </div>
+              <div className="space-y-1">
+                <Label className="text-xs">{labels.degree}</Label>
+                <Input {...register(`education.${index}.degree`)} />
+              </div>
+              <div className="space-y-1">
+                <Label className="text-xs">{labels.field}</Label>
+                <Input {...register(`education.${index}.field`)} />
+              </div>
+              <div className="space-y-1">
+                <Label className="text-xs">{labels.startDate}</Label>
+                <Input {...register(`education.${index}.startDate`)} />
+              </div>
+              <div className="space-y-1">
+                <Label className="text-xs">{labels.endDate}</Label>
+                <Input {...register(`education.${index}.endDate`)} />
+              </div>
             </div>
-            <div className="space-y-1">
-              <Label className="text-xs">{labels.degree}</Label>
-              <Input {...register(`education.${index}.degree`)} />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-xs">{labels.field}</Label>
-              <Input {...register(`education.${index}.field`)} />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-xs">{labels.startDate}</Label>
-              <Input {...register(`education.${index}.startDate`)} />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-xs">{labels.endDate}</Label>
-              <Input {...register(`education.${index}.endDate`)} />
-            </div>
-          </div>
 
-          <div className="space-y-1">
-            <Label className="text-xs">{labels.description}</Label>
-            <Textarea rows={2} {...register(`education.${index}.description`)} />
-          </div>
-        </div>
-      ))}
+            <div className="space-y-1">
+              <Label className="text-xs">{labels.description}</Label>
+              <Textarea rows={2} {...register(`education.${index}.description`)} />
+            </div>
+          </EntryCard>
+        );
+      })}
 
       <Button
         type="button"
@@ -89,6 +92,7 @@ export function EducationForm({ labels }: EducationFormProps) {
             startDate: "",
             endDate: "",
             description: "",
+            hidden: false,
           })
         }
       >

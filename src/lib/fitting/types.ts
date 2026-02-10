@@ -9,6 +9,7 @@ export interface TemplateCapability {
   supportsSummary: boolean;
   supportsSkills: boolean;
   supportsLanguages: boolean;
+  supportsCertifications: boolean;
   supportsSidebar: boolean;
 }
 
@@ -23,6 +24,7 @@ export interface TemplateContentPolicy {
     education: number;
     skills: number;
     languages: number;
+    certifications: number;
   };
   experienceItemPriority: "recentFirst" | "asIs";
   maxExperienceItems?: number;
@@ -72,6 +74,7 @@ export interface RenderModel {
   education: RenderEducation[];
   skills: string[];
   languages: string[];
+  certifications: string[];
   sectionsVisibility: SectionsVisibility;
 }
 

@@ -48,21 +48,40 @@ export function BasicsForm({ labels }: BasicsFormProps) {
     [setValue]
   );
 
-  const fields = [
+  const personalFields = [
     { name: "name" as const, label: labels.name },
     { name: "headline" as const, label: labels.headline },
+  ];
+
+  const contactFields = [
     { name: "email" as const, label: labels.email },
     { name: "phone" as const, label: labels.phone },
     { name: "location" as const, label: labels.location },
+  ];
+
+  const linkFields = [
     { name: "linkedIn" as const, label: labels.linkedIn },
     { name: "website" as const, label: labels.website },
   ];
 
-  return (
+  const renderFieldGroup = (fields: { name: keyof CvModel; label: string }[]) => (
     <div className="space-y-3">
-      {/* Photo upload */}
-      <div className="space-y-1">
-        <Label className="text-xs">{labels.photo}</Label>
+      {fields.map((field) => (
+        <div key={field.name} className="space-y-1">
+          <Label htmlFor={field.name} className="text-xs">
+            {field.label}
+          </Label>
+          <Input id={field.name} {...register(field.name)} />
+        </div>
+      ))}
+    </div>
+  );
+
+  return (
+    <div className="space-y-4">
+      {/* Photo */}
+      <div className="rounded-lg border bg-card p-4 space-y-2">
+        <Label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{labels.photo}</Label>
         <div className="flex items-center gap-3">
           {photo && (
             <img
@@ -101,14 +120,20 @@ export function BasicsForm({ labels }: BasicsFormProps) {
         </div>
       </div>
 
-      {fields.map((field) => (
-        <div key={field.name} className="space-y-1">
-          <Label htmlFor={field.name} className="text-xs">
-            {field.label}
-          </Label>
-          <Input id={field.name} {...register(field.name)} />
-        </div>
-      ))}
+      {/* Personal info */}
+      <div className="rounded-lg border bg-card p-4">
+        {renderFieldGroup(personalFields)}
+      </div>
+
+      {/* Contact */}
+      <div className="rounded-lg border bg-card p-4">
+        {renderFieldGroup(contactFields)}
+      </div>
+
+      {/* Links */}
+      <div className="rounded-lg border bg-card p-4">
+        {renderFieldGroup(linkFields)}
+      </div>
     </div>
   );
 }

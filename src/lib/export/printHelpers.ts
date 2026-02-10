@@ -6,7 +6,7 @@ const SESSION_KEY = "simplecv-session";
 
 interface SessionData {
   cv: CvModel;
-  mode: "upload" | "edit";
+  mode?: "upload" | "edit";
   templateId: string;
   displaySettings?: DisplaySettings;
 }
@@ -93,9 +93,23 @@ export async function downloadPdf(name: string): Promise<void> {
   const imgW = canvas.width;
   const imgH = canvas.height;
 
-  // Fit width to A4, then compute resulting height
-  const pdfW = A4_W;
-  const pdfH = (imgH * pdfW) / imgW;
+  // Fit to exactly one A4 page — scale down if content is taller than A4
+  const scaleToWidth = A4_W / imgW;
+  const heightAtFullWidth = imgH * scaleToWidth;
+
+  let pdfW: number;
+  let pdfH: number;
+
+  if (heightAtFullWidth <= A4_H) {
+    // Content fits within A4 height — use full width
+    pdfW = A4_W;
+    pdfH = heightAtFullWidth;
+  } else {
+    // Content is taller than A4 — scale to fit height, center horizontally
+    const scaleToHeight = A4_H / imgH;
+    pdfW = imgW * scaleToHeight;
+    pdfH = A4_H;
+  }
 
   const pdf = new jsPDF({
     orientation: "portrait",
@@ -103,13 +117,9 @@ export async function downloadPdf(name: string): Promise<void> {
     format: "a4",
   });
 
-  // If content is taller than one A4 page, split across pages
-  let yOffset = 0;
-  while (yOffset < pdfH) {
-    if (yOffset > 0) pdf.addPage();
-    pdf.addImage(imgData, "PNG", 0, -yOffset, pdfW, pdfH);
-    yOffset += A4_H;
-  }
+  // Center the image horizontally on the page
+  const xOffset = (A4_W - pdfW) / 2;
+  pdf.addImage(imgData, "PNG", xOffset, 0, pdfW, pdfH);
 
   const filename = name
     ? `${name.replace(/\s+/g, "_")}_CV.pdf`

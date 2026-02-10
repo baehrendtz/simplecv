@@ -2,6 +2,14 @@ import type { CvModel } from "@/lib/model/CvModel";
 import type { DisplaySettings } from "@/lib/model/DisplaySettings";
 import type { TemplateMeta, RenderModel } from "./types";
 
+function simplifyLocation(loc: string): string {
+  const parts = loc.split(", ");
+  if (parts.length >= 3) {
+    return `${parts[0]}, ${parts[parts.length - 1]}`;
+  }
+  return loc;
+}
+
 /**
  * Builds a render-ready model from CvModel + template metadata + user display settings.
  * Pure function — no side effects, no mutations of the input.
@@ -44,7 +52,7 @@ export function buildRenderModel(
       ? Math.min(settings.maxExperience, policy.maxExperienceItems)
       : settings.maxExperience;
 
-    experience = cv.experience.slice(0, maxItems).map((exp) => {
+    experience = cv.experience.filter((exp) => !exp.hidden).slice(0, maxItems).map((exp) => {
       const bullets = exp.bullets.slice(0, settings.maxBulletsPerJob).map((b) => {
         if (policy.maxBulletChars != null && b.length > policy.maxBulletChars) {
           return b.slice(0, policy.maxBulletChars).trimEnd() + "…";
@@ -55,7 +63,7 @@ export function buildRenderModel(
       return {
         title: exp.title,
         company: exp.company,
-        location: exp.location,
+        location: settings.simplifyLocations ? simplifyLocation(exp.location) : exp.location,
         startDate: exp.startDate,
         endDate: exp.endDate,
         description: exp.description,
@@ -67,7 +75,7 @@ export function buildRenderModel(
   // Education: respect visibility, then slice
   let education: RenderModel["education"] = [];
   if (vis.education) {
-    education = cv.education.slice(0, settings.maxEducation).map((edu) => ({
+    education = cv.education.filter((edu) => !edu.hidden).slice(0, settings.maxEducation).map((edu) => ({
       institution: edu.institution,
       degree: edu.degree,
       field: edu.field,
@@ -89,12 +97,18 @@ export function buildRenderModel(
       ? [...cv.languages]
       : [];
 
+  // Certifications: respect capability + visibility, then slice
+  const certifications =
+    capabilities.supportsCertifications && vis.certifications
+      ? (cv.certifications ?? []).slice(0, settings.maxCertifications)
+      : [];
+
   return {
     name: cv.name,
     headline: cv.headline,
     email: cv.email,
     phone: cv.phone,
-    location: cv.location,
+    location: settings.simplifyLocations ? simplifyLocation(cv.location) : cv.location,
     linkedIn: cv.linkedIn,
     website: cv.website,
     photo,
@@ -103,12 +117,14 @@ export function buildRenderModel(
     education,
     skills,
     languages,
+    certifications,
     sectionsVisibility: {
       summary: vis.summary && capabilities.supportsSummary,
       experience: vis.experience,
       education: vis.education,
       skills: vis.skills && capabilities.supportsSkills,
       languages: vis.languages && capabilities.supportsLanguages,
+      certifications: vis.certifications && capabilities.supportsCertifications,
     },
   };
 }

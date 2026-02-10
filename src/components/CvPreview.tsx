@@ -41,26 +41,29 @@ export function CvPreview({ renderModel, templateId }: CvPreviewProps) {
     <div
       ref={containerRef}
       className="overflow-hidden"
-      style={{ height: A4_HEIGHT * scale }}
+      style={{ height: A4_HEIGHT * scale + 4 }}
     >
-      <div
-        id="cv-preview"
-        className="bg-white shadow-lg overflow-hidden"
-        style={{
-          width: A4_WIDTH,
-          transform: `scale(${scale})`,
-          transformOrigin: "top left",
-        }}
-      >
-        <Suspense
-          fallback={
-            <div className="p-8 text-center text-muted-foreground">
-              Loading template...
-            </div>
-          }
+      {/* Light-scope wrapper: CV preview is always rendered with light theme */}
+      <div className="cv-preview-light">
+        <div
+          id="cv-preview"
+          className="bg-white shadow-xl border border-gray-200 overflow-hidden rounded-sm"
+          style={{
+            width: A4_WIDTH,
+            transform: `scale(${scale})`,
+            transformOrigin: "top left",
+          }}
         >
-          <Template cv={renderModel} />
-        </Suspense>
+          <Suspense
+            fallback={
+              <div className="p-8 text-center text-gray-500">
+                Loading template...
+              </div>
+            }
+          >
+            <Template cv={renderModel} />
+          </Suspense>
+        </div>
       </div>
     </div>
   );

@@ -1,9 +1,8 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Upload } from "lucide-react";
+import { Upload, FileText, Loader2 } from "lucide-react";
 
 interface PdfUploaderProps {
   onFileSelected: (file: File) => void;
@@ -11,8 +10,8 @@ interface PdfUploaderProps {
   uploadLabel: string;
   dropzoneLabel: string;
   processingLabel: string;
-  startFromScratchLabel: string;
-  onStartFromScratch: () => void;
+  startFromScratchLabel?: string;
+  onStartFromScratch?: () => void;
 }
 
 export function PdfUploader({
@@ -56,43 +55,57 @@ export function PdfUploader({
 
   return (
     <div className="flex flex-col items-center gap-6 w-full max-w-lg mx-auto">
-      <Card className="w-full">
-        <CardContent className="p-0">
-          <div
-            className={`flex flex-col items-center justify-center gap-4 p-12 border-2 border-dashed rounded-lg cursor-pointer transition-colors ${
-              dragOver
-                ? "border-primary bg-primary/5"
-                : "border-muted-foreground/25 hover:border-primary/50"
-            }`}
-            onDragOver={(e) => {
-              e.preventDefault();
-              setDragOver(true);
-            }}
-            onDragLeave={() => setDragOver(false)}
-            onDrop={handleDrop}
-            onClick={() => inputRef.current?.click()}
-          >
-            <Upload className="h-10 w-10 text-muted-foreground" />
-            <div className="text-center">
-              <p className="font-medium">{uploadLabel}</p>
-              <p className="text-sm text-muted-foreground mt-1">
-                {processing ? processingLabel : dropzoneLabel}
-              </p>
-            </div>
+      <div
+        className={`w-full flex flex-col items-center justify-center gap-5 p-16 border-2 border-dashed rounded-xl cursor-pointer transition-all duration-200 ${
+          dragOver
+            ? "border-blue-500 bg-blue-50 dark:bg-blue-950/20 scale-[1.02]"
+            : "border-muted-foreground/25 hover:border-blue-400 hover:bg-muted/50"
+        }`}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragOver(true);
+        }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={handleDrop}
+        onClick={() => inputRef.current?.click()}
+      >
+        <div className={`rounded-full p-4 transition-colors ${
+          dragOver ? "bg-blue-100 dark:bg-blue-900/30" : "bg-muted"
+        }`}>
+          {processing ? (
+            <Loader2 className="h-10 w-10 text-blue-500 animate-spin" />
+          ) : (
+            <Upload className={`h-10 w-10 transition-colors ${
+              dragOver ? "text-blue-500" : "text-muted-foreground"
+            }`} />
+          )}
+        </div>
+        <div className="text-center">
+          <p className="font-semibold text-lg">{uploadLabel}</p>
+          <p className="text-sm text-muted-foreground mt-1">
+            {processing ? processingLabel : dropzoneLabel}
+          </p>
+        </div>
+        {!processing && (
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <FileText className="h-3.5 w-3.5" />
+            <span>PDF</span>
           </div>
-          <input
-            ref={inputRef}
-            type="file"
-            accept=".pdf"
-            className="hidden"
-            onChange={handleChange}
-          />
-        </CardContent>
-      </Card>
+        )}
+      </div>
+      <input
+        ref={inputRef}
+        type="file"
+        accept=".pdf"
+        className="hidden"
+        onChange={handleChange}
+      />
 
-      <Button variant="ghost" onClick={onStartFromScratch} disabled={processing}>
-        {startFromScratchLabel}
-      </Button>
+      {onStartFromScratch && startFromScratchLabel && (
+        <Button variant="ghost" onClick={onStartFromScratch} disabled={processing}>
+          {startFromScratchLabel}
+        </Button>
+      )}
     </div>
   );
 }
