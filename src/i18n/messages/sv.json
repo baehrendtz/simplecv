@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "SimplCV",
+    "title": "Free Resume",
     "subtitle": "Skapa ditt CV på några minuter"
   },
   "upload": {
@@ -155,7 +155,7 @@
   },
   "help": {
     "trigger": "Hjälp",
-    "title": "Om SimplCV",
+    "title": "Om Free Resume",
     "intro": "Ett enkelt, gratis och snabbt sätt att skapa ett professionellt CV.",
     "howItWorksTitle": "Så fungerar det",
     "step1": "Ladda upp din LinkedIn-PDF (eller börja från grunden)",
@@ -165,6 +165,6 @@
     "downloadText": "Klicka på \"Ladda ner PDF\"-knappen i övre menyn. CV:t genereras direkt i webbläsaren.",
     "dataTitle": "Din data",
     "dataText": "All data sparas lokalt i din webbläsare (sessionStorage). Inget skickas till någon server. Stänger du fliken försvinner datan.",
-    "footer": "SimplCV är gratis och open source."
+    "footer": "Free Resume är gratis och open source."
   }
 }

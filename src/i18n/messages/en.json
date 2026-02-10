@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "SimplCV",
+    "title": "Free Resume",
     "subtitle": "Create your CV in minutes"
   },
   "upload": {
@@ -155,7 +155,7 @@
   },
   "help": {
     "trigger": "Help",
-    "title": "About SimplCV",
+    "title": "About Free Resume",
     "intro": "A simple, free, and fast way to create a professional CV.",
     "howItWorksTitle": "How it works",
     "step1": "Upload your LinkedIn PDF (or start from scratch)",
@@ -165,6 +165,6 @@
     "downloadText": "Click the \"Download PDF\" button in the top menu. Your CV is generated directly in the browser.",
     "dataTitle": "Your data",
     "dataText": "All data is stored locally in your browser (sessionStorage). Nothing is sent to any server. If you close the tab, the data is lost.",
-    "footer": "SimplCV is free and open source."
+    "footer": "Free Resume is free and open source."
   }
 }

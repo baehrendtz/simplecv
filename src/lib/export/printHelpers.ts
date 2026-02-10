@@ -1,8 +1,8 @@
 import type { CvModel } from "@/lib/model/CvModel";
 import type { DisplaySettings } from "@/lib/model/DisplaySettings";
 
-const STORAGE_KEY = "simplecv-print-data";
-const SESSION_KEY = "simplecv-session";
+const STORAGE_KEY = "freeresume-print-data";
+const SESSION_KEY = "freeresume-session";
 
 interface SessionData {
   cv: CvModel;
