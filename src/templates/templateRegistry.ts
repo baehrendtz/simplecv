@@ -82,6 +82,43 @@ const basicMeta: TemplateMeta = {
   },
 };
 
+const creativeMeta: TemplateMeta = {
+  id: "creative",
+  name: "Creative",
+  capabilities: {
+    supportsPhoto: true,
+    supportsSummary: true,
+    supportsSkills: true,
+    supportsLanguages: true,
+    supportsExtras: true,
+    supportsSidebar: true,
+  },
+  policy: {
+    pageTarget: 1,
+    hardOnePage: true,
+    overflowStrategy: "truncate",
+    defaultVisibility: {
+      summary: true,
+      experience: true,
+      education: true,
+      skills: true,
+      languages: true,
+      extras: true,
+    },
+    priorities: {
+      experience: 5,
+      education: 4,
+      summary: 3,
+      skills: 2,
+      extras: 1,
+      languages: 1,
+    },
+    experienceItemPriority: "recentFirst",
+    maxSummaryChars: 350,
+    maxBulletChars: 180,
+  },
+};
+
 export const templates: Record<string, TemplateEntry> = {
   basic: {
     name: "Basic",
@@ -92,6 +129,11 @@ export const templates: Record<string, TemplateEntry> = {
     name: "Professional",
     component: lazy(() => import("./TemplateProfessional")),
     meta: professionalMeta,
+  },
+  creative: {
+    name: "Creative",
+    component: lazy(() => import("./TemplateCreative")),
+    meta: creativeMeta,
   },
 };
 
