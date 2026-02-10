@@ -2,6 +2,7 @@
 
 import { useRouter, usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { trackLanguageSwitch } from "@/lib/analytics/gtag";
 
 const LOCALES = ["en", "sv"] as const;
 const LABELS: Record<string, string> = { en: "EN", sv: "SV" };
@@ -15,6 +16,7 @@ export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
   const pathname = usePathname();
 
   const switchLocale = (newLocale: string) => {
+    trackLanguageSwitch(newLocale);
     const newPath = pathname.replace(`/${locale}`, `/${newLocale}`);
     router.push(newPath);
   };

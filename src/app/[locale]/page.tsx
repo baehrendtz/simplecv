@@ -16,6 +16,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { OnboardingDialog } from "@/components/OnboardingDialog";
 import { ImportPdfDialog } from "@/components/ImportPdfDialog";
 import { downloadPdf, saveSession, loadSession } from "@/lib/export/printHelpers";
+import { trackPdfUpload, trackPdfDownload, trackTemplateSwitch, trackStartFromScratch, trackAutoFit, trackFullscreenPreview } from "@/lib/analytics/gtag";
 import { AlertTriangle, Loader2, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FullscreenPreviewDialog } from "@/components/FullscreenPreviewDialog";
@@ -85,8 +86,10 @@ export default function MainPage() {
       setCv(parsed);
       setShowOnboarding(false);
       setShowImport(false);
+      trackPdfUpload("success");
     } catch (err) {
       console.error("Failed to process PDF:", err);
+      trackPdfUpload("failure");
     } finally {
       setProcessing(false);
     }
@@ -95,6 +98,7 @@ export default function MainPage() {
   const handleStartFromScratch = useCallback(() => {
     setCv(createEmptyCvModel());
     setShowOnboarding(false);
+    trackStartFromScratch();
   }, []);
 
   const [showPreview, setShowPreview] = useState(false);
@@ -104,15 +108,17 @@ export default function MainPage() {
     setDownloading(true);
     try {
       await downloadPdf(cv.name);
+      trackPdfDownload(templateId);
     } finally {
       setDownloading(false);
     }
-  }, [cv.name]);
+  }, [cv.name, templateId]);
 
   // --- Auto-fit ---
 
   const handleAutoFit = useCallback(() => {
     if (!metrics || metrics.fits) return;
+    trackAutoFit();
     fittingIterRef.current = 0;
     setIsFitting(true);
 
@@ -228,7 +234,7 @@ export default function MainPage() {
               displaySettings={displaySettings}
               onDisplaySettingsChange={setDisplaySettings}
               templateId={templateId}
-              onTemplateSelect={setTemplateId}
+              onTemplateSelect={(id: string) => { setTemplateId(id); trackTemplateSwitch(id); }}
               labels={{
                 tabs: {
                   basics: t("editor.tabs.basics"),
@@ -370,7 +376,7 @@ export default function MainPage() {
                 variant="outline"
                 size="icon-sm"
                 className="absolute top-2 right-2 z-10 bg-background/80 backdrop-blur-sm shadow-sm opacity-70 hover:opacity-100 transition-opacity"
-                onClick={() => setShowPreview(true)}
+                onClick={() => { setShowPreview(true); trackFullscreenPreview(); }}
                 title={t("preview.fullscreen")}
               >
                 <Maximize2 className="h-3.5 w-3.5" />

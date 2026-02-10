@@ -19,6 +19,7 @@ import {
   CircleHelp,
 } from "lucide-react";
 import { HelpDialog } from "@/components/HelpDialog";
+import { trackThemeToggle, trackHelpOpened } from "@/lib/analytics/gtag";
 
 interface HelpLabels {
   title: string;
@@ -89,7 +90,11 @@ export function AppHeader({
     localStorage.setItem("theme", theme);
   }, [theme, mounted]);
 
-  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    trackThemeToggle(next);
+  };
 
   return (
     <header className="print:hidden border-b bg-background/80 backdrop-blur-sm sticky top-0 z-10">
@@ -126,7 +131,7 @@ export function AppHeader({
             variant="ghost"
             size="icon"
             className="h-8 w-8 hidden md:inline-flex"
-            onClick={() => setShowHelp(true)}
+            onClick={() => { setShowHelp(true); trackHelpOpened(); }}
             aria-label={labels.help}
           >
             <CircleHelp className="h-4 w-4" />
@@ -183,7 +188,7 @@ export function AppHeader({
                 </DropdownMenuItem>
               )}
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setShowHelp(true)}>
+              <DropdownMenuItem onClick={() => { setShowHelp(true); trackHelpOpened(); }}>
                 <CircleHelp className="h-4 w-4" />
                 {labels.help}
               </DropdownMenuItem>

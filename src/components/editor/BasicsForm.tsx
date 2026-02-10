@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import type { CvModel } from "@/lib/model/CvModel";
+import { trackPhotoUpload } from "@/lib/analytics/gtag";
 
 interface BasicsFormProps {
   labels: {
@@ -39,6 +40,7 @@ export function BasicsForm({ labels }: BasicsFormProps) {
       const reader = new FileReader();
       reader.onloadend = () => {
         setValue("photo", reader.result as string, { shouldDirty: true });
+        trackPhotoUpload();
       };
       reader.readAsDataURL(file);
 

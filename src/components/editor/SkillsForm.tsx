@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { X } from "lucide-react";
 import type { CvModel } from "@/lib/model/CvModel";
+import { trackSkillAdd, trackSkillRemove } from "@/lib/analytics/gtag";
 
 interface SkillsFormProps {
   labels: {
@@ -33,11 +34,13 @@ export function SkillsForm({ labels }: SkillsFormProps) {
           if (trimmed && !skills.includes(trimmed)) {
             field.onChange([...skills, trimmed]);
             setInput("");
+            trackSkillAdd();
           }
         };
 
         const removeSkill = (index: number) => {
           field.onChange(skills.filter((_, i) => i !== index));
+          trackSkillRemove();
         };
 
         return (

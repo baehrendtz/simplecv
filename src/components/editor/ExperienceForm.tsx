@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { EntryCard } from "./EntryCard";
 import type { CvModel } from "@/lib/model/CvModel";
+import { trackExperienceAdd, trackExperienceRemove } from "@/lib/analytics/gtag";
 
 interface ExperienceFormProps {
   labels: {
@@ -46,7 +47,7 @@ export function ExperienceForm({ labels }: ExperienceFormProps) {
             summary={summary}
             hidden={isHidden}
             onToggleHidden={() => setValue(`experience.${index}.hidden`, !isHidden)}
-            onRemove={() => remove(index)}
+            onRemove={() => { remove(index); trackExperienceRemove(); }}
             showSeparator={index > 0}
             labels={{ hide: labels.hide, show: labels.show, remove: labels.remove }}
           >
@@ -105,7 +106,7 @@ export function ExperienceForm({ labels }: ExperienceFormProps) {
         type="button"
         variant="outline"
         size="sm"
-        onClick={() =>
+        onClick={() => {
           append({
             title: "",
             company: "",
@@ -115,8 +116,9 @@ export function ExperienceForm({ labels }: ExperienceFormProps) {
             description: "",
             bullets: [],
             hidden: false,
-          })
-        }
+          });
+          trackExperienceAdd();
+        }}
       >
         <Plus className="h-4 w-4 mr-1" />
         {labels.add}

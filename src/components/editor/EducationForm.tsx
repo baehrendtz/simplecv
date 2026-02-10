@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { EntryCard } from "./EntryCard";
 import type { CvModel } from "@/lib/model/CvModel";
+import { trackEducationAdd, trackEducationRemove } from "@/lib/analytics/gtag";
 
 interface EducationFormProps {
   labels: {
@@ -45,7 +46,7 @@ export function EducationForm({ labels }: EducationFormProps) {
             summary={summary}
             hidden={isHidden}
             onToggleHidden={() => setValue(`education.${index}.hidden`, !isHidden)}
-            onRemove={() => remove(index)}
+            onRemove={() => { remove(index); trackEducationRemove(); }}
             showSeparator={index > 0}
             labels={{ hide: labels.hide, show: labels.show, remove: labels.remove }}
           >
@@ -84,7 +85,7 @@ export function EducationForm({ labels }: EducationFormProps) {
         type="button"
         variant="outline"
         size="sm"
-        onClick={() =>
+        onClick={() => {
           append({
             institution: "",
             degree: "",
@@ -93,8 +94,9 @@ export function EducationForm({ labels }: EducationFormProps) {
             endDate: "",
             description: "",
             hidden: false,
-          })
-        }
+          });
+          trackEducationAdd();
+        }}
       >
         <Plus className="h-4 w-4 mr-1" />
         {labels.add}

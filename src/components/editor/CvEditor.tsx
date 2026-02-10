@@ -15,6 +15,7 @@ import { LanguagesForm } from "./LanguagesForm";
 import { ExtrasForm } from "./ExtrasForm";
 import { SectionVisibilityToggles } from "./SectionVisibilityToggles";
 import { WIZARD_STEPS } from "@/lib/wizard/steps";
+import { trackWizardStep } from "@/lib/analytics/gtag";
 
 interface CvEditorProps {
   defaultValues: CvModel;
@@ -154,6 +155,7 @@ export function CvEditor({
 
   const handleStepSelect = useCallback((id: string) => {
     setActiveStep(id);
+    trackWizardStep(id);
     // Scroll the editor column (form's parent) to top on step change
     formRef.current?.parentElement?.scrollTo({ top: 0, behavior: "smooth" });
   }, []);

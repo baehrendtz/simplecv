@@ -9,6 +9,7 @@ import { TemplateSwitcher } from "@/components/TemplateSwitcher";
 import { Minus, Plus } from "lucide-react";
 import type { CvModel } from "@/lib/model/CvModel";
 import type { DisplaySettings } from "@/lib/model/DisplaySettings";
+import { trackSectionToggle } from "@/lib/analytics/gtag";
 
 interface SectionVisibilityTogglesProps {
   labels: {
@@ -93,7 +94,10 @@ export function SectionVisibilityToggles({
                 <Switch
                   id={`vis-${section}`}
                   checked={field.value}
-                  onCheckedChange={field.onChange}
+                  onCheckedChange={(checked) => {
+                    field.onChange(checked);
+                    trackSectionToggle(section, checked);
+                  }}
                 />
               </div>
             )}
