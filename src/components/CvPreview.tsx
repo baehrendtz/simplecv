@@ -12,22 +12,27 @@ const A4_HEIGHT = 1123;
 interface CvPreviewProps {
   renderModel: RenderModel;
   templateId: string;
+  zoomLevel?: number;
 }
 
-export function CvPreview({ renderModel, templateId }: CvPreviewProps) {
+export function CvPreview({ renderModel, templateId, zoomLevel }: CvPreviewProps) {
   const entry = templates[templateId] ?? templates.basic;
   const Template = entry.component;
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const [autoScale, setAutoScale] = useState(1);
+
+  const isZoomMode = zoomLevel !== undefined;
+  const scale = isZoomMode ? zoomLevel : autoScale;
 
   useEffect(() => {
+    if (isZoomMode) return;
     const el = containerRef.current;
     if (!el) return;
 
     const updateScale = () => {
       const width = el.clientWidth;
-      setScale(Math.min(1, width / A4_WIDTH));
+      setAutoScale(Math.min(1, width / A4_WIDTH));
     };
 
     updateScale();
@@ -35,13 +40,16 @@ export function CvPreview({ renderModel, templateId }: CvPreviewProps) {
     const ro = new ResizeObserver(updateScale);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [isZoomMode]);
 
   return (
     <div
       ref={containerRef}
-      className="overflow-hidden"
-      style={{ height: A4_HEIGHT * scale + 4 }}
+      className={isZoomMode ? undefined : "overflow-hidden"}
+      style={isZoomMode
+        ? { width: A4_WIDTH * scale, height: A4_HEIGHT * scale }
+        : { height: A4_HEIGHT * scale + 4 }
+      }
     >
       {/* Light-scope wrapper: CV preview is always rendered with light theme */}
       <div className="cv-preview-light">

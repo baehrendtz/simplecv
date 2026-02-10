@@ -4,7 +4,9 @@ import { useFormContext, Controller } from "react-hook-form";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { TemplateSwitcher } from "@/components/TemplateSwitcher";
+import { Minus, Plus } from "lucide-react";
 import type { CvModel } from "@/lib/model/CvModel";
 import type { DisplaySettings } from "@/lib/model/DisplaySettings";
 
@@ -17,7 +19,7 @@ interface SectionVisibilityTogglesProps {
     education: string;
     skills: string;
     languages: string;
-    certifications: string;
+    extras: string;
     contentLimitsTitle: string;
     contentLimitsDescription: string;
     maxExperience: string;
@@ -25,7 +27,7 @@ interface SectionVisibilityTogglesProps {
     maxSkills: string;
     maxBulletsPerJob: string;
     summaryMaxChars: string;
-    maxCertifications: string;
+    maxExtras: string;
     simplifyLocationsTitle: string;
     simplifyLocationsDescription: string;
     simplifyLocations: string;
@@ -43,7 +45,7 @@ const SECTIONS = [
   "education",
   "skills",
   "languages",
-  "certifications",
+  "extras",
 ] as const;
 
 const LIMIT_FIELDS = [
@@ -52,7 +54,7 @@ const LIMIT_FIELDS = [
   { key: "maxSkills" as const, min: 1, max: 30, step: 1 },
   { key: "maxBulletsPerJob" as const, min: 0, max: 10, step: 1 },
   { key: "summaryMaxChars" as const, min: 50, max: 1000, step: 50 },
-  { key: "maxCertifications" as const, min: 1, max: 20, step: 1 },
+  { key: "maxExtras" as const, min: 1, max: 20, step: 1 },
 ] as const;
 
 export function SectionVisibilityToggles({
@@ -114,24 +116,56 @@ export function SectionVisibilityToggles({
                 <Label htmlFor={`limit-${key}`} className="text-sm shrink-0">
                   {labels[key]}
                 </Label>
-                <Input
-                  id={`limit-${key}`}
-                  type="number"
-                  min={min}
-                  max={max}
-                  step={step}
-                  value={displaySettings[key]}
-                  onChange={(e) => {
-                    const val = parseInt(e.target.value, 10);
-                    if (!isNaN(val) && val >= min && val <= max) {
+                <div className="flex items-center gap-1">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    className="h-8 w-8"
+                    disabled={displaySettings[key] <= min}
+                    onClick={() =>
                       onDisplaySettingsChange({
                         ...displaySettings,
-                        [key]: val,
-                      });
+                        [key]: Math.max(min, displaySettings[key] - step),
+                      })
                     }
-                  }}
-                  className="w-20 text-right"
-                />
+                  >
+                    <Minus className="h-3.5 w-3.5" />
+                  </Button>
+                  <Input
+                    id={`limit-${key}`}
+                    type="number"
+                    min={min}
+                    max={max}
+                    step={step}
+                    value={displaySettings[key]}
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value, 10);
+                      if (!isNaN(val) && val >= min && val <= max) {
+                        onDisplaySettingsChange({
+                          ...displaySettings,
+                          [key]: val,
+                        });
+                      }
+                    }}
+                    className="w-16 text-center [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    className="h-8 w-8"
+                    disabled={displaySettings[key] >= max}
+                    onClick={() =>
+                      onDisplaySettingsChange({
+                        ...displaySettings,
+                        [key]: Math.min(max, displaySettings[key] + step),
+                      })
+                    }
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                  </Button>
+                </div>
               </div>
             ))}
           </div>

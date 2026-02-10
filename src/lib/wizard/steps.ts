@@ -22,5 +22,5 @@ export const WIZARD_STEPS: WizardStep[] = [
   { id: "education", icon: GraduationCap },
   { id: "skills", icon: Wrench },
   { id: "languages", icon: Globe },
-  { id: "certifications", icon: Award },
+  { id: "extras", icon: Award },
 ];

@@ -16,7 +16,9 @@ import { AppHeader } from "@/components/AppHeader";
 import { OnboardingDialog } from "@/components/OnboardingDialog";
 import { ImportPdfDialog } from "@/components/ImportPdfDialog";
 import { downloadPdf, saveSession, loadSession } from "@/lib/export/printHelpers";
-import { AlertTriangle, Loader2 } from "lucide-react";
+import { AlertTriangle, Loader2, Maximize2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { FullscreenPreviewDialog } from "@/components/FullscreenPreviewDialog";
 
 const MAX_FIT_ITERATIONS = 20;
 
@@ -53,6 +55,11 @@ export default function MainPage() {
     didRestore.current = true;
     const session = loadSession();
     if (session) {
+      // Migrate old flat string[] extras to grouped format
+      const extras = session.cv.extras as unknown;
+      if (Array.isArray(extras) && extras.length > 0 && typeof extras[0] === "string") {
+        session.cv.extras = [{ category: "other", items: extras as string[] }];
+      }
       setCv(session.cv);
       setTemplateId(session.templateId);
       setDisplaySettings(session.displaySettings ?? defaultDisplaySettings);
@@ -90,6 +97,7 @@ export default function MainPage() {
     setShowOnboarding(false);
   }, []);
 
+  const [showPreview, setShowPreview] = useState(false);
   const [downloading, setDownloading] = useState(false);
 
   const handleDownloadPdf = useCallback(async () => {
@@ -166,11 +174,25 @@ export default function MainPage() {
           generating: t("actions.generating"),
           moreActions: t("actions.moreActions"),
           themeToggle: t("theme.toggle"),
+          help: t("help.trigger"),
+        }}
+        helpLabels={{
+          title: t("help.title"),
+          intro: t("help.intro"),
+          howItWorksTitle: t("help.howItWorksTitle"),
+          step1: t("help.step1"),
+          step2: t("help.step2"),
+          step3: t("help.step3"),
+          downloadTitle: t("help.downloadTitle"),
+          downloadText: t("help.downloadText"),
+          dataTitle: t("help.dataTitle"),
+          dataText: t("help.dataText"),
+          footer: t("help.footer"),
         }}
       />
 
       {/* Main Content — editor always rendered */}
-      <main className="max-w-screen-2xl mx-auto px-6 py-8">
+      <main className="max-w-screen-2xl mx-auto px-6 py-8 flex flex-col lg:h-[calc(100vh-53px)]">
         {/* Overflow warning bar */}
         {metrics && !metrics.fits && (
           <div className="print:hidden mb-4 flex items-center justify-between rounded-md px-3 py-2 text-sm bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-400">
@@ -198,8 +220,8 @@ export default function MainPage() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-[3fr_1fr] gap-6">
-          <div className="print:hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-[3fr_1fr] gap-6 lg:min-h-0 lg:flex-1">
+          <div className="print:hidden lg:overflow-y-auto lg:min-h-0">
             <CvEditor
               defaultValues={cv}
               onUpdate={setCv}
@@ -215,7 +237,7 @@ export default function MainPage() {
                   education: t("editor.tabs.education"),
                   skills: t("editor.tabs.skills"),
                   languages: t("editor.tabs.languages"),
-                  certifications: t("editor.tabs.certifications"),
+                  extras: t("editor.tabs.extras"),
                   visibility: t("editor.tabs.visibility"),
                 },
                 basics: {
@@ -269,10 +291,23 @@ export default function MainPage() {
                   placeholder: t("editor.languages.placeholder"),
                   add: t("editor.languages.add"),
                 },
-                certifications: {
-                  label: t("editor.certifications.label"),
-                  placeholder: t("editor.certifications.placeholder"),
-                  add: t("editor.certifications.add"),
+                extras: {
+                  label: t("editor.extras.label"),
+                  placeholder: t("editor.extras.placeholder"),
+                  add: t("editor.extras.add"),
+                  addCategory: t("editor.extras.addCategory"),
+                  removeCategory: t("editor.extras.removeCategory"),
+                },
+                extrasCategories: {
+                  certifications: t("editor.extrasCategories.certifications"),
+                  honors: t("editor.extrasCategories.honors"),
+                  publications: t("editor.extrasCategories.publications"),
+                  volunteering: t("editor.extrasCategories.volunteering"),
+                  organizations: t("editor.extrasCategories.organizations"),
+                  courses: t("editor.extrasCategories.courses"),
+                  projects: t("editor.extrasCategories.projects"),
+                  patents: t("editor.extrasCategories.patents"),
+                  other: t("editor.extrasCategories.other"),
                 },
                 visibility: {
                   title: t("editor.visibility.title"),
@@ -282,7 +317,7 @@ export default function MainPage() {
                   education: t("editor.visibility.education"),
                   skills: t("editor.visibility.skills"),
                   languages: t("editor.visibility.languages"),
-                  certifications: t("editor.visibility.certifications"),
+                  extras: t("editor.visibility.extras"),
                   contentLimitsTitle: t("editor.visibility.contentLimitsTitle"),
                   contentLimitsDescription: t("editor.visibility.contentLimitsDescription"),
                   maxExperience: t("editor.visibility.maxExperience"),
@@ -290,7 +325,7 @@ export default function MainPage() {
                   maxSkills: t("editor.visibility.maxSkills"),
                   maxBulletsPerJob: t("editor.visibility.maxBulletsPerJob"),
                   summaryMaxChars: t("editor.visibility.summaryMaxChars"),
-                  maxCertifications: t("editor.visibility.maxCertifications"),
+                  maxExtras: t("editor.visibility.maxExtras"),
                   simplifyLocationsTitle: t("editor.visibility.simplifyLocationsTitle"),
                   simplifyLocationsDescription: t("editor.visibility.simplifyLocationsDescription"),
                   simplifyLocations: t("editor.visibility.simplifyLocations"),
@@ -301,7 +336,7 @@ export default function MainPage() {
           </div>
 
           {/* Preview ~25% */}
-          <div className="hidden lg:block">
+          <div className="hidden lg:block lg:overflow-y-auto lg:min-h-0">
             {(() => {
               const trim = computeTrimInfo(cv, renderModel);
               const parts: string[] = [];
@@ -311,8 +346,11 @@ export default function MainPage() {
                 parts.push(`${renderModel.education.length} of ${cv.education.length} education`);
               if (trim.skillsHidden > 0)
                 parts.push(`${renderModel.skills.length} of ${cv.skills.length} skills`);
-              if (trim.certificationsHidden > 0)
-                parts.push(`${renderModel.certifications.length} of ${cv.certifications.length} certifications`);
+              if (trim.extrasHidden > 0) {
+                const totalCv = cv.extras.reduce((s, g) => s + g.items.length, 0);
+                const totalRender = renderModel.extras.reduce((s, g) => s + g.items.length, 0);
+                parts.push(`${totalRender} of ${totalCv} extras`);
+              }
               if (trim.summaryTruncated)
                 parts.push("summary truncated");
               if (metrics && !metrics.fits)
@@ -327,7 +365,18 @@ export default function MainPage() {
                 </div>
               );
             })()}
-            <CvPreview renderModel={renderModel} templateId={templateId} />
+            <div className="relative">
+              <Button
+                variant="outline"
+                size="icon-sm"
+                className="absolute top-2 right-2 z-10 bg-background/80 backdrop-blur-sm shadow-sm opacity-70 hover:opacity-100 transition-opacity"
+                onClick={() => setShowPreview(true)}
+                title={t("preview.fullscreen")}
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+              </Button>
+              <CvPreview renderModel={renderModel} templateId={templateId} />
+            </div>
             <MeasureView templateId={templateId} renderModel={renderModel} onMeasure={setMetrics} />
           </div>
         </div>
@@ -360,6 +409,13 @@ export default function MainPage() {
           processing: t("upload.processing"),
           cancel: t("actions.cancel"),
         }}
+      />
+
+      <FullscreenPreviewDialog
+        open={showPreview}
+        onOpenChange={setShowPreview}
+        renderModel={renderModel}
+        templateId={templateId}
       />
 
     </div>

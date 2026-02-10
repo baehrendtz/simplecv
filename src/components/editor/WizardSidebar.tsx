@@ -24,7 +24,7 @@ export function WizardSidebar({
       {/* Desktop sidebar */}
       <nav
         className={cn(
-          "hidden md:flex flex-col shrink-0 border-r border-border pr-3 gap-1 sticky top-20 self-start transition-all",
+          "hidden md:flex flex-col shrink-0 border-r border-border pr-3 gap-1 sticky top-0 self-start transition-all",
           collapsed ? "w-[48px]" : "w-[200px]",
         )}
       >

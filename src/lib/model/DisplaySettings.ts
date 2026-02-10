@@ -7,7 +7,7 @@ export interface DisplaySettings {
   maxSkills: number;
   maxBulletsPerJob: number;
   summaryMaxChars: number;
-  maxCertifications: number;
+  maxExtras: number;
   simplifyLocations: boolean;
 }
 
@@ -17,7 +17,7 @@ export const defaultDisplaySettings: DisplaySettings = {
   maxSkills: 12,
   maxBulletsPerJob: 3,
   summaryMaxChars: 400,
-  maxCertifications: 10,
+  maxExtras: 10,
   simplifyLocations: true,
 };
 
@@ -25,7 +25,7 @@ export interface TrimInfo {
   experienceHidden: number;
   educationHidden: number;
   skillsHidden: number;
-  certificationsHidden: number;
+  extrasHidden: number;
   summaryTruncated: boolean;
   anyTrimmed: boolean;
 }
@@ -47,10 +47,9 @@ export function computeTrimInfo(cv: CvModel, renderModel: RenderModel): TrimInfo
     0,
     cv.skills.length - renderModel.skills.length,
   );
-  const certificationsHidden = Math.max(
-    0,
-    (cv.certifications?.length ?? 0) - (renderModel.certifications?.length ?? 0),
-  );
+  const totalCvExtras = (cv.extras ?? []).reduce((sum, g) => sum + g.items.length, 0);
+  const totalRenderExtras = (renderModel.extras ?? []).reduce((sum, g) => sum + g.items.length, 0);
+  const extrasHidden = Math.max(0, totalCvExtras - totalRenderExtras);
   const summaryTruncated =
     cv.summary.length > 0 &&
     renderModel.summary.length < cv.summary.length;
@@ -59,13 +58,13 @@ export function computeTrimInfo(cv: CvModel, renderModel: RenderModel): TrimInfo
     experienceHidden,
     educationHidden,
     skillsHidden,
-    certificationsHidden,
+    extrasHidden,
     summaryTruncated,
     anyTrimmed:
       experienceHidden > 0 ||
       educationHidden > 0 ||
       skillsHidden > 0 ||
-      certificationsHidden > 0 ||
+      extrasHidden > 0 ||
       summaryTruncated,
   };
 }

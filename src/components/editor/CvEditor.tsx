@@ -12,7 +12,7 @@ import { ExperienceForm } from "./ExperienceForm";
 import { EducationForm } from "./EducationForm";
 import { SkillsForm } from "./SkillsForm";
 import { LanguagesForm } from "./LanguagesForm";
-import { CertificationsForm } from "./CertificationsForm";
+import { ExtrasForm } from "./ExtrasForm";
 import { SectionVisibilityToggles } from "./SectionVisibilityToggles";
 import { WIZARD_STEPS } from "@/lib/wizard/steps";
 
@@ -31,7 +31,7 @@ interface CvEditorProps {
       education: string;
       skills: string;
       languages: string;
-      certifications: string;
+      extras: string;
       visibility: string;
     };
     basics: {
@@ -74,7 +74,8 @@ interface CvEditorProps {
     };
     skills: { label: string; placeholder: string; add: string };
     languages: { label: string; placeholder: string; add: string };
-    certifications: { label: string; placeholder: string; add: string };
+    extras: { label: string; placeholder: string; add: string; addCategory: string; removeCategory: string };
+    extrasCategories: Record<string, string>;
     visibility: {
       title: string;
       description: string;
@@ -83,7 +84,7 @@ interface CvEditorProps {
       education: string;
       skills: string;
       languages: string;
-      certifications: string;
+      extras: string;
       contentLimitsTitle: string;
       contentLimitsDescription: string;
       maxExperience: string;
@@ -91,7 +92,7 @@ interface CvEditorProps {
       maxSkills: string;
       maxBulletsPerJob: string;
       summaryMaxChars: string;
-      maxCertifications: string;
+      maxExtras: string;
       simplifyLocationsTitle: string;
       simplifyLocationsDescription: string;
       simplifyLocations: string;
@@ -149,15 +150,17 @@ export function CvEditor({
     methods.reset(defaultValues);
   }, [defaultValues, methods]);
 
+  const formRef = useRef<HTMLFormElement>(null);
+
   const handleStepSelect = useCallback((id: string) => {
     setActiveStep(id);
-    // Scroll form content to top on step change
-    formContentRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    // Scroll the editor column (form's parent) to top on step change
+    formRef.current?.parentElement?.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   return (
     <FormProvider {...methods}>
-      <form>
+      <form ref={formRef}>
         <div className="flex flex-col md:flex-row">
           <WizardSidebar
             activeStep={activeStep}
@@ -200,8 +203,8 @@ export function CvEditor({
             {activeStep === "education" && <EducationForm labels={labels.education} />}
             {activeStep === "skills" && <SkillsForm labels={labels.skills} />}
             {activeStep === "languages" && <LanguagesForm labels={labels.languages} />}
-            {activeStep === "certifications" && (
-              <CertificationsForm labels={labels.certifications} />
+            {activeStep === "extras" && (
+              <ExtrasForm labels={labels.extras} categoryNames={labels.extrasCategories} />
             )}
           </div>
         </div>

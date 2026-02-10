@@ -50,6 +50,9 @@ export function OnboardingDialog({
     >
       <DialogContent showCloseButton={true} className="sm:max-w-md">
         <DialogHeader>
+          <div className="flex justify-center mb-2">
+            <img src="/logo.png" alt="SimplCV" className="h-12 w-auto" />
+          </div>
           <DialogTitle>{labels.title}</DialogTitle>
           <DialogDescription>{labels.description}</DialogDescription>
         </DialogHeader>

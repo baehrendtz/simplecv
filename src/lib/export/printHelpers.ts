@@ -89,7 +89,7 @@ export async function downloadPdf(name: string): Promise<void> {
   el.style.transform = savedTransform;
   el.style.width = savedWidth;
 
-  const imgData = canvas.toDataURL("image/png");
+  const imgData = canvas.toDataURL("image/jpeg", 0.92);
   const imgW = canvas.width;
   const imgH = canvas.height;
 
@@ -119,7 +119,7 @@ export async function downloadPdf(name: string): Promise<void> {
 
   // Center the image horizontally on the page
   const xOffset = (A4_W - pdfW) / 2;
-  pdf.addImage(imgData, "PNG", xOffset, 0, pdfW, pdfH);
+  pdf.addImage(imgData, "JPEG", xOffset, 0, pdfW, pdfH, undefined, "FAST");
 
   const filename = name
     ? `${name.replace(/\s+/g, "_")}_CV.pdf`

@@ -5,6 +5,7 @@ export type {
   TemplateMeta,
   RenderExperience,
   RenderEducation,
+  RenderExtrasGroup,
   RenderModel,
   LayoutMetrics,
   FitResult,

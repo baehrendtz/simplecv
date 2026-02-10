@@ -1,6 +1,6 @@
 import type { PdfPage, PdfTextItem } from "@/lib/pdf/extractText";
 import { type CvModel, createEmptyCvModel } from "@/lib/model/CvModel";
-import { detectSection, type SectionType } from "./sectionDetector";
+import { detectSection, detectExtrasCategory, type SectionType } from "./sectionDetector";
 import { parseDateRange } from "./dateParser";
 
 interface Line {
@@ -147,12 +147,16 @@ export function parseLinkedInPdf(pages: PdfPage[]): CvModel {
 
 function parseSidebar(cv: CvModel, lines: Line[]) {
   let currentSection: SectionType = "unknown";
+  let currentExtrasCategory = "other";
 
   for (const line of lines) {
     const section = detectSection(line.text);
 
     if (section !== "unknown") {
       currentSection = section;
+      if (section === "extras") {
+        currentExtrasCategory = detectExtrasCategory(line.text);
+      }
       continue;
     }
 
@@ -187,10 +191,12 @@ function parseSidebar(cv: CvModel, lines: Line[]) {
         }
         break;
       }
-      case "certifications": {
-        const cert = line.text.trim();
-        if (cert) {
-          cv.certifications.push(cert);
+      case "extras": {
+        const extra = line.text.trim();
+        if (extra) {
+          const existing = cv.extras.find((g) => g.category === currentExtrasCategory);
+          if (existing) existing.items.push(extra);
+          else cv.extras.push({ category: currentExtrasCategory, items: [extra] });
         }
         break;
       }
@@ -251,6 +257,7 @@ function parseMainContent(cv: CvModel, lines: Line[]) {
     type: SectionType;
     startLine: number;
     endLine: number;
+    headerText?: string;
   };
   const sections: SectionRange[] = [];
 
@@ -268,6 +275,7 @@ function parseMainContent(cv: CvModel, lines: Line[]) {
         type: section,
         startLine: i + 1,
         endLine: lines.length,
+        headerText: lines[i].text,
       });
     }
   }
@@ -295,9 +303,16 @@ function parseMainContent(cv: CvModel, lines: Line[]) {
           ...sectionLines.map((l) => l.text.trim()).filter(Boolean)
         );
         break;
-      case "certifications":
-        cv.certifications.push(...parseCertifications(sectionLines));
+      case "extras": {
+        const category = detectExtrasCategory(section.headerText ?? "");
+        const items = parseExtras(sectionLines);
+        if (items.length > 0) {
+          const existing = cv.extras.find((g) => g.category === category);
+          if (existing) existing.items.push(...items);
+          else cv.extras.push({ category, items });
+        }
         break;
+      }
     }
   }
 }
@@ -485,7 +500,7 @@ function parseSkillLines(lines: Line[]) {
   return skills;
 }
 
-function parseCertifications(lines: Line[]): string[] {
+function parseExtras(lines: Line[]): string[] {
   const baseFontSize = getBaseFontSize(lines);
   const certs: string[] = [];
 

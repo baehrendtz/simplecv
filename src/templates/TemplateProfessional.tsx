@@ -101,20 +101,27 @@ export default function TemplateProfessional({ cv }: TemplateProps) {
             </div>
           )}
 
-          {/* Certifications */}
-          {vis.certifications && cv.certifications?.length > 0 && (
+          {/* Extras */}
+          {vis.extras && cv.extras?.length > 0 && (
             <div>
               <h2 className="text-[8pt] font-bold uppercase tracking-[0.15em] text-gray-700 border-b border-gray-300 pb-px mb-1">
-                Certifications
+                Extras
               </h2>
-              <ul className="space-y-0.5 text-[7.5pt] text-gray-700">
-                {cv.certifications.map((cert, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-gray-500 shrink-0" />
-                    {cert}
-                  </li>
-                ))}
-              </ul>
+              {cv.extras.map((group, i) => (
+                <div key={i} className="mb-1.5">
+                  <h3 className="text-[7pt] font-semibold text-gray-600 mb-0.5 capitalize">
+                    {group.category.replace(/-/g, " ")}
+                  </h3>
+                  <ul className="space-y-0.5 text-[7.5pt] text-gray-700">
+                    {group.items.map((item, j) => (
+                      <li key={j} className="flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 rounded-full bg-gray-500 shrink-0" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           )}
         </aside>

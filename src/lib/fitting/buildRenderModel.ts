@@ -97,11 +97,19 @@ export function buildRenderModel(
       ? [...cv.languages]
       : [];
 
-  // Certifications: respect capability + visibility, then slice
-  const certifications =
-    capabilities.supportsCertifications && vis.certifications
-      ? (cv.certifications ?? []).slice(0, settings.maxCertifications)
-      : [];
+  // Extras: respect capability + visibility, then slice across groups
+  let extras: RenderModel["extras"] = [];
+  if (capabilities.supportsExtras && vis.extras) {
+    let remaining = settings.maxExtras;
+    for (const group of cv.extras ?? []) {
+      if (remaining <= 0) break;
+      const sliced = group.items.slice(0, remaining);
+      if (sliced.length > 0) {
+        extras.push({ category: group.category, items: sliced });
+        remaining -= sliced.length;
+      }
+    }
+  }
 
   return {
     name: cv.name,
@@ -117,14 +125,14 @@ export function buildRenderModel(
     education,
     skills,
     languages,
-    certifications,
+    extras,
     sectionsVisibility: {
       summary: vis.summary && capabilities.supportsSummary,
       experience: vis.experience,
       education: vis.education,
       skills: vis.skills && capabilities.supportsSkills,
       languages: vis.languages && capabilities.supportsLanguages,
-      certifications: vis.certifications && capabilities.supportsCertifications,
+      extras: vis.extras && capabilities.supportsExtras,
     },
   };
 }

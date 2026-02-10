@@ -18,7 +18,7 @@
       "education": "Utbildning",
       "skills": "Kompetenser",
       "languages": "Språk",
-      "certifications": "Certifieringar",
+      "extras": "Övrigt",
       "visibility": "Inställningar"
     },
     "basics": {
@@ -72,10 +72,23 @@
       "placeholder": "Skriv ett språk och tryck Enter",
       "add": "Lägg till"
     },
-    "certifications": {
-      "label": "Certifieringar",
-      "placeholder": "Skriv en certifiering och tryck Enter",
-      "add": "Lägg till"
+    "extras": {
+      "label": "Övrigt",
+      "placeholder": "Skriv en rad och tryck Enter",
+      "add": "Lägg till",
+      "addCategory": "Lägg till kategori",
+      "removeCategory": "Ta bort kategori"
+    },
+    "extrasCategories": {
+      "certifications": "Certifieringar",
+      "honors": "Utmärkelser",
+      "publications": "Publikationer",
+      "volunteering": "Ideellt arbete",
+      "organizations": "Organisationer",
+      "courses": "Kurser",
+      "projects": "Projekt",
+      "patents": "Patent",
+      "other": "Övrigt"
     },
     "visibility": {
       "title": "Sektioner",
@@ -85,7 +98,7 @@
       "education": "Utbildning",
       "skills": "Kompetenser",
       "languages": "Språk",
-      "certifications": "Certifieringar",
+      "extras": "Övrigt",
       "contentLimitsTitle": "Innehållsbegränsningar",
       "contentLimitsDescription": "Styr hur mycket innehåll som visas för att passa en sida",
       "maxExperience": "Max antal erfarenheter",
@@ -93,7 +106,7 @@
       "maxSkills": "Max antal kompetenser",
       "maxBulletsPerJob": "Max punkter per jobb",
       "summaryMaxChars": "Max tecken i sammanfattning",
-      "maxCertifications": "Max antal certifieringar",
+      "maxExtras": "Max antal övrigt",
       "simplifyLocationsTitle": "Platsformatering",
       "simplifyLocationsDescription": "Rensa upp överdrivna LinkedIn-platsformat",
       "simplifyLocations": "Förenkla platser (t.ex. Stockholm, Stockholms län, Sverige → Stockholm, Sverige)",
@@ -106,7 +119,8 @@
   },
   "preview": {
     "title": "CV-förhandsgranskning",
-    "trimWarning": "Innehåll trimmat för att passa: {details}. Justera under Inställningar."
+    "trimWarning": "Innehåll trimmat för att passa: {details}. Justera under Inställningar.",
+    "fullscreen": "Helskärmsvy"
   },
   "template": {
     "title": "Mall",
@@ -138,5 +152,19 @@
   "language": {
     "en": "English",
     "sv": "Svenska"
+  },
+  "help": {
+    "trigger": "Hjälp",
+    "title": "Om SimplCV",
+    "intro": "Ett enkelt, gratis och snabbt sätt att skapa ett professionellt CV.",
+    "howItWorksTitle": "Så fungerar det",
+    "step1": "Ladda upp din LinkedIn-PDF (eller börja från grunden)",
+    "step2": "Redigera innehåll, välj mall och anpassa",
+    "step3": "Ladda ner som PDF — klart!",
+    "downloadTitle": "Ladda ner ditt CV",
+    "downloadText": "Klicka på \"Ladda ner PDF\"-knappen i övre menyn. CV:t genereras direkt i webbläsaren.",
+    "dataTitle": "Din data",
+    "dataText": "All data sparas lokalt i din webbläsare (sessionStorage). Inget skickas till någon server. Stänger du fliken försvinner datan.",
+    "footer": "SimplCV är gratis och open source."
   }
 }

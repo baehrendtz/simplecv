@@ -15,6 +15,15 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "SimplCV",
   description: "Create your CV in minutes from a LinkedIn PDF export",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
+  openGraph: {
+    title: "SimplCV",
+    description: "Create your CV in minutes from a LinkedIn PDF export",
+    images: ["/logo.png"],
+  },
 };
 
 export default function RootLayout({

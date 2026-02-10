@@ -9,7 +9,7 @@ export interface TemplateCapability {
   supportsSummary: boolean;
   supportsSkills: boolean;
   supportsLanguages: boolean;
-  supportsCertifications: boolean;
+  supportsExtras: boolean;
   supportsSidebar: boolean;
 }
 
@@ -24,7 +24,7 @@ export interface TemplateContentPolicy {
     education: number;
     skills: number;
     languages: number;
-    certifications: number;
+    extras: number;
   };
   experienceItemPriority: "recentFirst" | "asIs";
   maxExperienceItems?: number;
@@ -60,6 +60,11 @@ export interface RenderEducation {
   description: string;
 }
 
+export interface RenderExtrasGroup {
+  category: string;
+  items: string[];
+}
+
 export interface RenderModel {
   name: string;
   headline: string;
@@ -74,7 +79,7 @@ export interface RenderModel {
   education: RenderEducation[];
   skills: string[];
   languages: string[];
-  certifications: string[];
+  extras: RenderExtrasGroup[];
   sectionsVisibility: SectionsVisibility;
 }
 

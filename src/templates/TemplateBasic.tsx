@@ -146,17 +146,24 @@ export default function TemplateBasic({ cv }: TemplateProps) {
         </section>
       )}
 
-      {/* Certifications */}
-      {vis.certifications && cv.certifications?.length > 0 && (
+      {/* Extras */}
+      {vis.extras && cv.extras?.length > 0 && (
         <section className="mb-2.5">
           <h2 className="text-[8pt] font-bold uppercase tracking-[0.12em] text-teal-800 border-b border-teal-200 pb-px mb-1.5">
-            Certifications
+            Extras
           </h2>
-          <ul className="list-disc list-outside ml-4 space-y-0">
-            {cv.certifications.map((cert, i) => (
-              <li key={i} className="text-[8.5pt] text-gray-700">{cert}</li>
-            ))}
-          </ul>
+          {cv.extras.map((group, i) => (
+            <div key={i} className="mb-1.5">
+              <h3 className="text-[8pt] font-semibold text-teal-700 mb-0.5 capitalize">
+                {group.category.replace(/-/g, " ")}
+              </h3>
+              <ul className="list-disc list-outside ml-4 space-y-0">
+                {group.items.map((item, j) => (
+                  <li key={j} className="text-[8.5pt] text-gray-700">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
       )}
 

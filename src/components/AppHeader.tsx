@@ -16,7 +16,23 @@ import {
   MoreVertical,
   Sun,
   Moon,
+  CircleHelp,
 } from "lucide-react";
+import { HelpDialog } from "@/components/HelpDialog";
+
+interface HelpLabels {
+  title: string;
+  intro: string;
+  howItWorksTitle: string;
+  step1: string;
+  step2: string;
+  step3: string;
+  downloadTitle: string;
+  downloadText: string;
+  dataTitle: string;
+  dataText: string;
+  footer: string;
+}
 
 interface AppHeaderProps {
   title: string;
@@ -30,7 +46,9 @@ interface AppHeaderProps {
     generating: string;
     moreActions: string;
     themeToggle: string;
+    help: string;
   };
+  helpLabels: HelpLabels;
 }
 
 function getInitialTheme(): "light" | "dark" {
@@ -49,9 +67,11 @@ export function AppHeader({
   onDownloadPdf,
   downloading,
   labels,
+  helpLabels,
 }: AppHeaderProps) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [mounted, setMounted] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
 
   useEffect(() => {
     setTheme(getInitialTheme());
@@ -76,9 +96,7 @@ export function AppHeader({
       <div className="h-1 bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600" />
       <div className="container mx-auto px-4 py-2.5 flex items-center justify-between">
         {/* Logo */}
-        <h1 className="text-lg font-bold tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-          {title}
-        </h1>
+        <img src="/logo.png" alt={title} className="h-9 w-auto" />
 
         {/* Desktop actions */}
         <div className="flex items-center gap-2">
@@ -102,6 +120,17 @@ export function AppHeader({
           </Button>
 
           <LanguageSwitcher locale={locale} />
+
+          {/* Desktop help button */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 hidden md:inline-flex"
+            onClick={() => setShowHelp(true)}
+            aria-label={labels.help}
+          >
+            <CircleHelp className="h-4 w-4" />
+          </Button>
 
           {/* Desktop theme toggle */}
           {mounted && (
@@ -153,10 +182,17 @@ export function AppHeader({
                   {labels.themeToggle}
                 </DropdownMenuItem>
               )}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => setShowHelp(true)}>
+                <CircleHelp className="h-4 w-4" />
+                {labels.help}
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </div>
+
+      <HelpDialog open={showHelp} onOpenChange={setShowHelp} labels={helpLabels} />
     </header>
   );
 }

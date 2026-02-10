@@ -21,13 +21,19 @@ export const educationSchema = z.object({
   hidden: z.boolean().optional(),
 });
 
+export const extrasGroupSchema = z.object({
+  category: z.string(),
+  items: z.array(z.string()),
+});
+export type ExtrasGroup = z.infer<typeof extrasGroupSchema>;
+
 export const sectionsVisibilitySchema = z.object({
   summary: z.boolean(),
   experience: z.boolean(),
   education: z.boolean(),
   skills: z.boolean(),
   languages: z.boolean(),
-  certifications: z.boolean(),
+  extras: z.boolean(),
 });
 
 export const cvModelSchema = z.object({
@@ -44,7 +50,7 @@ export const cvModelSchema = z.object({
   education: z.array(educationSchema),
   skills: z.array(z.string()),
   languages: z.array(z.string()),
-  certifications: z.array(z.string()),
+  extras: z.array(extrasGroupSchema),
   sectionsVisibility: sectionsVisibilitySchema,
 });
 
@@ -68,14 +74,14 @@ export function createEmptyCvModel(): CvModel {
     education: [],
     skills: [],
     languages: [],
-    certifications: [],
+    extras: [],
     sectionsVisibility: {
       summary: true,
       experience: true,
       education: true,
       skills: true,
       languages: true,
-      certifications: true,
+      extras: true,
     },
   };
 }
